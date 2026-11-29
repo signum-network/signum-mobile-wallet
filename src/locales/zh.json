@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "你希望对 {{name}} 执行什么操作？",
       "useThisCustomNode": "使用此自定义节点",
       "refresh": "刷新",
-      "refreshedNodeHosts": "节点列表刷新成功！"
+      "refreshedNodeHosts": "节点列表刷新成功！",
+      "checking": "正在检查…",
+      "available": "可用",
+      "syncing": "同步中",
+      "notReachable": "无法连接",
+      "notAvailable": "不可用"
     },
     "currency": {
       "title": "法币",

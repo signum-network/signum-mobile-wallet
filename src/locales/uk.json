@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "Що ви хочете зробити з {{name}}?",
       "useThisCustomNode": "Використовувати цей користувацький вузол",
       "refresh": "Оновити",
-      "refreshedNodeHosts": "Список вузлів успішно оновлено!"
+      "refreshedNodeHosts": "Список вузлів успішно оновлено!",
+      "checking": "Перевірка…",
+      "available": "Доступний",
+      "syncing": "Синхронізація",
+      "notReachable": "Не вдається підключитися",
+      "notAvailable": "Недоступний"
     },
     "currency": {
       "title": "Валюта",
