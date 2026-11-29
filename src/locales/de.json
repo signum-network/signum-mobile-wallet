@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "Was möchtest du mit {{name}} tun?",
       "useThisCustomNode": "Diesen benutzerdefinierten Node verwenden",
       "refresh": "Aktualisieren",
-      "refreshedNodeHosts": "Node-Liste erfolgreich aktualisiert!"
+      "refreshedNodeHosts": "Node-Liste erfolgreich aktualisiert!",
+      "checking": "Wird geprüft…",
+      "available": "Verfügbar",
+      "syncing": "Synchronisiert",
+      "notReachable": "Nicht erreichbar",
+      "notAvailable": "Nicht verfügbar"
     },
     "currency": {
       "title": "Währung",

@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "What do you want to do with {{name}}?",
       "useThisCustomNode": "Use this custom node",
       "refresh": "Refresh",
-      "refreshedNodeHosts": "Node list refreshed successfully!"
+      "refreshedNodeHosts": "Node list refreshed successfully!",
+      "checking": "Checking…",
+      "available": "Available",
+      "syncing": "Syncing",
+      "notReachable": "Not reachable",
+      "notAvailable": "Not available"
     },
     "currency": {
       "title": "Currency",

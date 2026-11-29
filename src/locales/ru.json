@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "Что вы хотите сделать с {{name}}?",
       "useThisCustomNode": "Использовать этот пользовательский узел",
       "refresh": "Обновить",
-      "refreshedNodeHosts": "Список узлов успешно обновлен!"
+      "refreshedNodeHosts": "Список узлов успешно обновлен!",
+      "checking": "Проверка…",
+      "available": "Доступен",
+      "syncing": "Синхронизация",
+      "notReachable": "Не удаётся подключиться",
+      "notAvailable": "Недоступен"
     },
     "currency": {
       "title": "Валюта",
