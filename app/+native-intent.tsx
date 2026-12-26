@@ -4,10 +4,10 @@ interface Props {
 }
 
 // see https://docs.expo.dev/router/advanced/native-intent/
-export const redirectSystemPath = ({path}: Props) => {
-    // ignore routing to v1 (which is part of the SRC22 spec)
+export const redirectSystemPath = ({path, initial}: Props) => {
+    // DeepLinkInitializer handles SRC22 URLs. Only cold starts need a root route.
     if(path.startsWith('signum://v1')) {
-        return "/"
+        return initial ? "/" : "";
     }
     return path;
 };
