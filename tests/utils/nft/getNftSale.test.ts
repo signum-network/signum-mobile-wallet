@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {getNftSale} from "@/utils/nft/getNftSale";
+import {getLastSalePrice, getNftSale} from "@/utils/nft/getNftSale";
 
 const HEIGHT = 1_000_000;
 
@@ -53,4 +53,29 @@ describe("getNftSale", () => {
         "has no price with %s memory", (_name, data) => {
             expect(getNftSale(data, HEIGHT)).toEqual({type: "none"});
         });
+});
+
+describe("getLastSalePrice", () => {
+    // 4: fee in permille, 27: number of sales, 33: fee paid by the last sale
+    it("reads what the last buyer paid", () => {
+        expect(getLastSalePrice(memory({1: 0, 2: 105000000000, 4: 20, 27: 1, 33: 2100000000}))).toBe("105000000000");
+    });
+
+    it("is not misled by a later listing at another price", () => {
+        expect(getLastSalePrice(memory({1: 1, 2: 10000000000000, 4: 20, 27: 1, 33: 20000000}))).toBe("1000000000");
+        // withdrawn again
+        expect(getLastSalePrice(memory({1: 0, 2: 10000000000000, 4: 20, 27: 1, 33: 20000000}))).toBe("1000000000");
+    });
+
+    it("is exact, although the contract rounds the fee", () => {
+        expect(getLastSalePrice(memory({2: 1000000049, 4: 20, 27: 3, 33: 20000000}))).toBe("1000000049");
+    });
+
+    it.each([
+        ["it was never sold", memory({1: 0, 2: 12000000000, 4: 20})],
+        ["the platform took no fee, so the price is unknown", memory({2: 5, 27: 1})],
+        ["the memory is empty", ""],
+    ])("is unknown if %s", (_name, data) => {
+        expect(getLastSalePrice(data)).toBeNull();
+    });
 });

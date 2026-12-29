@@ -493,6 +493,8 @@
     "forSale": "Zu verkaufen",
     "auction": "Auktion",
     "auctionEnded": "Auktion beendet",
+    "lastSale": "Letzter Verkauf",
+    "lastSoldFor": "Zuletzt verkauft für {{price}}",
     "notForSale": "Nicht zu verkaufen",
     "loadError": "Deine NFTs konnten nicht geladen werden. Bitte prüfe deine Verbindung oder den Node und versuche es erneut.",
     "retry": "Erneut versuchen"

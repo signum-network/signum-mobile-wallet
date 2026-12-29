@@ -2,14 +2,17 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import * as Linking from "expo-linking";
+import { Amount } from "@signumjs/util";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { useNft } from "@/hooks/useNft";
 import { useNftSale } from "@/hooks/useNftSale";
 import { useNodeHostStore } from "@/hooks/useNodeHostStore";
+import { useTicker } from "@/hooks/useTicker";
 import { IpfsImage } from "@/components/IpfsImage";
 import { Skeleton } from "@/components/Skeleton";
 import { Text } from "@/components/Text";
+import { formatNumber } from "@/utils/formatNumber";
 import type { NftSale } from "@/utils/nft/getNftSale";
 import { getThumbnailStatus } from "@/utils/nft/getThumbnailStatus";
 import { getNftUrl } from "@/utils/nft/signumArtUrls";
@@ -33,7 +36,14 @@ export const NftCard = ({ nftId }: Props) => {
   const { iconColor, tokens } = useAppTheme();
   const { isTestnet } = useNodeHostStore();
   const { name, image, isLoading } = useNft(nftId);
-  const sale = useNftSale(nftId);
+  const { sale, lastSalePlanck } = useNftSale(nftId);
+  const { NativeTicker } = useTicker();
+  const hasPrice = Boolean(sale && "pricePlanck" in sale);
+  const lastSale =
+    lastSalePlanck &&
+    `${formatNumber({
+      value: Number(Amount.fromPlanck(lastSalePlanck).getSigna()),
+    })} ${NativeTicker}`;
   const [loadedImage, setLoadedImage] = useState<string | null>(null);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const thumbnail = getThumbnailStatus({
@@ -96,10 +106,26 @@ export const NftCard = ({ nftId }: Props) => {
           <Text size="small" color="muted" numberOfLines={1}>
             {sale ? t(STATUS_TEXT[sale.type]) : " "}
           </Text>
+          {hasPrice && lastSale && (
+            <Text size="extraSmall" color="muted" numberOfLines={1}>
+              {t("assets.lastSoldFor", { price: lastSale })}
+            </Text>
+          )}
         </View>
 
         {sale && "pricePlanck" in sale && (
           <NftPrice pricePlanck={sale.pricePlanck} />
+        )}
+
+        {sale && !hasPrice && lastSale && (
+          <View className="shrink-0 items-end gap-1">
+            <Text className="font-medium" numberOfLines={1}>
+              {lastSale}
+            </Text>
+            <Text size="small" color="muted" numberOfLines={1}>
+              {t("assets.lastSale")}
+            </Text>
+          </View>
         )}
       </View>
     </Pressable>

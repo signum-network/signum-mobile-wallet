@@ -493,6 +493,8 @@
     "forSale": "En venta",
     "auction": "Subasta",
     "auctionEnded": "Subasta finalizada",
+    "lastSale": "Última venta",
+    "lastSoldFor": "Última venta por {{price}}",
     "notForSale": "No está en venta",
     "loadError": "No se pudieron cargar tus NFTs. Comprueba tu conexión o el nodo e inténtalo de nuevo.",
     "retry": "Reintentar"

@@ -493,6 +493,8 @@
     "forSale": "出售中",
     "auction": "拍卖中",
     "auctionEnded": "拍卖已结束",
+    "lastSale": "上次成交",
+    "lastSoldFor": "上次成交价 {{price}}",
     "notForSale": "非卖品",
     "loadError": "无法加载你的 NFT。请检查网络连接或节点，然后重试。",
     "retry": "重试"

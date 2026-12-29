@@ -27,6 +27,8 @@ const KEYS = [
     "assets.auction",
     "assets.auctionEnded",
     "assets.notForSale",
+    "assets.lastSale",
+    "assets.lastSoldFor",
     "settings.cache.button",
     "settings.cache.confirm",
     "settings.cache.done",

@@ -6,11 +6,14 @@ export type NftSale =
 // https://github.com/signum-network/signum-smartj/blob/master/src/main/java/bt/dapps/SignumArt2.java
 const STATUS = 1;
 const CURRENT_PRICE = 2;
+const PLATFORM_FEE = 4; // in permille of the price
 const AUCTION_TIMEOUT = 18;
 const DUTCH_START_HEIGHT = 23;
 const DUTCH_START_PRICE = 24;
 const DUTCH_PRICE_DROP = 25;
 const DUTCH_RESERVE_PRICE = 26;
+const TIMES_SOLD = 27;
+const LAST_PAID_PLATFORM_FEE = 33;
 
 const FOR_SALE = 1;
 const FOR_AUCTION = 2;
@@ -52,4 +55,22 @@ export function getNftSale(machineData: string, height: number): NftSale {
     }
 
     return price > ZERO ? {type: "sale", pricePlanck: price.toString()} : {type: "none"};
+}
+
+/**
+ * What the last buyer paid for an NFT, or null if it was never sold.
+ * The contract does not keep the price itself: the current price changes with every new listing.
+ * But it keeps the fee, that was paid for the last sale.
+ */
+export function getLastSalePrice(machineData: string): string | null {
+    const read = (index: number) => readValue(machineData, index);
+    const feePermille = read(PLATFORM_FEE);
+    const paidFee = read(LAST_PAID_PLATFORM_FEE);
+    if (read(TIMES_SOLD) === ZERO || feePermille === ZERO || paidFee === ZERO) return null;
+
+    const thousand = BigInt(1000);
+    const currentPrice = read(CURRENT_PRICE);
+    // Not listed since, so this is the exact price. Otherwise some Planck may be missing by rounding
+    if ((currentPrice * feePermille) / thousand === paidFee) return currentPrice.toString();
+    return ((paidFee * thousand) / feePermille).toString();
 }
