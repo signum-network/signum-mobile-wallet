@@ -170,9 +170,11 @@
       "importWatchOnlyHint": "Import a watch-only account for only supervising, you will not be able to make any transaction. You just view the account's transactions. This is a good security measure for wallets with a big amount of funds",
       "importWatchOnlySecondHint": "You have the option to enter a Signum Wallet Address, account ID, or even aliases",
       "importAccountAlreadyExists": "This account already exists on your wallet, please go to account settings and use it!",
-      "importAccountResolvedAddress": "Account address: {{address}}",
       "importAccountResolvedName": "Account Name: {{name}}",
       "importAccountResolvedAddressHint": "Please verify the address to make sure you are importing the correct account.",
+      "importAccountChecking": "Looking up the account…",
+      "importAccountFound": "Account found",
+      "importAccountNotFound": "No account found at this address. Check your phrase for typos. If this is a new account, you can continue.",
       "importAccountUseCustomPassphrase": "Custom passphrase",
       "importAccountCustomPassphraseHint": "Enable this option to enter custom passphrases. Uppercase/lowercase letters and special characters will be kept as entered."
     },

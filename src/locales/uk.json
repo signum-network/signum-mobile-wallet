@@ -170,9 +170,11 @@
       "importWatchOnlyHint": "Імпортуйте акаунт лише для перегляду; проводити транзакції з ним неможливо. Ви зможете лише переглядати транзакції акаунту. Це гарний захід безпеки для гаманців з великим балансом",
       "importWatchOnlySecondHint": "Можна ввести адресу Signum, ID акаунту або навіть аліаси",
       "importAccountAlreadyExists": "Цей акаунт вже існує у вашому гаманці; перейдіть у налаштування акаунту та використовуйте його",
-      "importAccountResolvedAddress": "Адреса акаунту: {{address}}",
       "importAccountResolvedName": "Ім'я акаунту: {{name}}",
       "importAccountResolvedAddressHint": "Перевірте адресу, щоб переконатися, що ви імпортуєте правильний акаунт.",
+      "importAccountChecking": "Пошук акаунту…",
+      "importAccountFound": "Акаунт знайдено",
+      "importAccountNotFound": "За цією адресою акаунт не знайдено. Перевірте фразу на помилки. Якщо це новий акаунт, ви можете продовжити.",
       "importAccountUseCustomPassphrase": "Власна парольна фраза",
       "importAccountCustomPassphraseHint": "Увімкніть цю опцію, щоб вводити власні парольні фрази. Регістр символів і спеціальні символи будуть збережені."
     },

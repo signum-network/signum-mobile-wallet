@@ -170,9 +170,11 @@
       "importWatchOnlyHint": "Importiere ein Beobachtungskonto, um nur zu überwachen; Transaktionen sind damit nicht möglich. Du kannst lediglich die Transaktionen des Kontos ansehen. Das ist eine gute Sicherheitsmaßnahme für Wallets mit viel Guthaben",
       "importWatchOnlySecondHint": "Du kannst eine Signum‑Wallet‑Adresse, eine Konto‑ID oder auch Aliasse eingeben",
       "importAccountAlreadyExists": "Dieses Konto existiert bereits in deiner Wallet, bitte gehe zu den Kontoeinstellungen und verwende es!",
-      "importAccountResolvedAddress": "Kontoadresse: {{address}}",
       "importAccountResolvedName": "Kontoname: {{name}}",
       "importAccountResolvedAddressHint": "Bitte überprüfe die Adresse, um sicherzustellen, dass du das richtige Konto importierst.",
+      "importAccountChecking": "Konto wird gesucht…",
+      "importAccountFound": "Konto gefunden",
+      "importAccountNotFound": "Zu dieser Adresse wurde kein Konto gefunden. Prüfe deine Wortfolge auf Tippfehler. Wenn es ein neues Konto ist, kannst du fortfahren.",
       "importAccountUseCustomPassphrase": "Benutzerdefinierte Passphrase",
       "importAccountCustomPassphraseHint": "Aktiviere diese Option, um individuelle Passphrasen einzugeben. Groß- und Kleinschreibung sowie Sonderzeichen werden beibehalten."
     },

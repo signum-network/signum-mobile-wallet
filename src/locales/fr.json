@@ -170,9 +170,11 @@
       "importWatchOnlyHint": "Importer un compte en lecture seule pour uniquement superviser ; vous ne pourrez pas effectuer de transaction. Vous verrez seulement les transactions du compte. C'est une bonne mesure de sécurité pour les portefeuilles avec beaucoup de fonds",
       "importWatchOnlySecondHint": "Vous pouvez saisir une adresse Signum, un ID de compte ou même des alias",
       "importAccountAlreadyExists": "Ce compte existe déjà dans votre portefeuille, veuillez aller dans les paramètres du compte et l'utiliser !",
-      "importAccountResolvedAddress": "Adresse du compte : {{address}}",
       "importAccountResolvedName": "Nom du compte : {{name}}",
       "importAccountResolvedAddressHint": "Veuillez vérifier l'adresse pour vous assurer d'importer le bon compte.",
+      "importAccountChecking": "Recherche du compte…",
+      "importAccountFound": "Compte trouvé",
+      "importAccountNotFound": "Aucun compte trouvé à cette adresse. Vérifiez que votre phrase ne contient pas de fautes de frappe. S'il s'agit d'un nouveau compte, vous pouvez continuer.",
       "importAccountUseCustomPassphrase": "Passphrase personnalisée",
       "importAccountCustomPassphraseHint": "Activez cette option pour saisir des passphrase personnalisées. Les majuscules/minuscules et les caractères spéciaux seront conservés."
     },
