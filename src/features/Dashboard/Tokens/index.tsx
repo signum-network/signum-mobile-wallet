@@ -1,11 +1,14 @@
 import { eq } from "drizzle-orm";
 import { useMemo, useState } from "react";
-import { ScrollView, View } from "react-native";
-import { useQuery } from "@tanstack/react-query";
+import { RefreshControl, ScrollView, View } from "react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Amount, ChainValue } from "@signumjs/util";
 import { useWalletAccount } from "@/hooks/useWalletAccount";
 import { useNodeHostStore } from "@/hooks/useNodeHostStore";
 import { useDatabase } from "@/hooks/useDatabase";
+import { useOnForeground } from "@/hooks/useOnForeground";
+import { useOwnedNfts } from "@/hooks/useOwnedNfts";
+import { refreshNfts } from "@/utils/nft/refreshNfts";
 import { DashboardScreenContainer } from "../components/DashboardScreenContainer";
 import { AssetSummary } from "./sections/AssetSummary";
 import { AssetList } from "./sections/AssetList";
@@ -25,6 +28,18 @@ export const TokensScreen = () => {
     accountData: { tokenBalance },
   } = useWalletAccount();
   const db = useDatabase();
+  // Loads the NFTs in advance, so that they are there once their tab gets opened
+  useOwnedNfts();
+  const queryClient = useQueryClient();
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  useOnForeground(() => void refreshNfts(queryClient));
+
+  const pullToRefresh = async () => {
+    setIsRefreshing(true);
+    await refreshNfts(queryClient);
+    setIsRefreshing(false);
+  };
   const { isActiveNodeSynced, currentNetwork } = useNodeHostStore();
 
   const getTokenBalanceToSignaValue = async (
@@ -133,7 +148,16 @@ export const TokensScreen = () => {
     }, [data, tokenBalance]);
 
   return (
-    <ScrollView>
+    <ScrollView
+      refreshControl={
+        // Always there, as Android would rebuild the screen if it came and went with the tab
+        <RefreshControl
+          enabled={activeTab === "nfts"}
+          refreshing={isRefreshing}
+          onRefresh={pullToRefresh}
+        />
+      }
+    >
       <DashboardScreenContainer>
         <View className="flex flex-col items-start justify-center w-full px-4 pt-4 mb-4 gap-4">
           <AssetTabs active={activeTab} onChange={setActiveTab} />

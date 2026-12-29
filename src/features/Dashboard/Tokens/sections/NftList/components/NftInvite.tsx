@@ -43,6 +43,10 @@ export const NftInvite = () => {
           accessibilityRole: "link",
         }}
       />
+
+      <Text size="extraSmall" color="muted" className="text-center">
+        {t("assets.registryDelay")}
+      </Text>
     </Card>
   );
 };

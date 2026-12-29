@@ -6,6 +6,7 @@ import {useLedgerService} from "@/hooks/useLedgerService";
 import {useNodeHostStore} from "@/hooks/useNodeHostStore";
 import {ipfsGatewayStore} from "@/states/ipfsGatewayStore";
 import {loadNft} from "@/utils/nft/loadNft";
+import {parseNftDescription} from "@/utils/nft/parseNftDescription";
 import {getNftContractQuery} from "@/utils/nft/nftQueries";
 import {resolveNft} from "@/utils/nft/nftCache";
 import {toIpfsUrl} from "@/utils/toIpsUrl";
@@ -39,8 +40,11 @@ export const useNft = (nftId: string) => {
         staleTime: ({state}) => (state.data?.name && state.data.imageCid ? Infinity : 0),
     });
 
+    // The contract answers long before IPFS, which may be needed for the image
+    const {data: contract} = useQuery(getNftContractQuery(ledgerService?.nft, currentNetwork, nftId));
+
     return {
-        name: data?.name ?? null,
+        name: data?.name ?? parseNftDescription(contract?.description).name,
         image: toIpfsUrl(data?.imageCid),
         isLoading,
     };

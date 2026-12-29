@@ -5,6 +5,7 @@ import {DashboardScreenContainer} from "../../components/DashboardScreenContaine
 import Ionicons from "@expo/vector-icons/Ionicons";
 import {SettingsCard} from "./components/SettingsCard";
 import {Button} from "@/components/Button";
+import {ClearCacheButton} from "@/components/ClearCacheButton";
 import {ResetWalletDialog} from "@/components/ResetWalletDialog";
 import {useAppStore} from "@/hooks/useAppStore";
 
@@ -71,6 +72,7 @@ export const SettingsScreen = () => {
                         pressableProps={{onPress: () => setIsUnlocked(false)}}
                         fullWidth
                     />
+                    <ClearCacheButton />
                     <ResetWalletDialog variant="accent" />
                 </View>
             </DashboardScreenContainer>

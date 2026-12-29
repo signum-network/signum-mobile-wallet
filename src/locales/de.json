@@ -244,6 +244,12 @@
       "notReachable": "Nicht erreichbar",
       "notAvailable": "Nicht verfügbar"
     },
+    "cache": {
+      "button": "Cache leeren",
+      "confirm": "Gespeicherte Bilder und NFT-Daten werden gelöscht und bei Bedarf neu geladen. Deine Konten und Einstellungen bleiben erhalten.",
+      "done": "Der Cache wurde geleert.",
+      "error": "Der Cache konnte nicht geleert werden. Bitte versuche es erneut."
+    },
     "ipfs": {
       "title": "IPFS-Gateways",
       "description": "Lege fest, woher Bilder geladen werden",
@@ -477,6 +483,7 @@
     "nfts": "NFTs",
     "nftCount": "{{total}} NFTs",
     "nftCountLimited": "{{shown}} von {{total}} NFTs werden angezeigt",
+    "registryDelay": "Neue NFTs erscheinen hier nach bis zu 15 Minuten.",
     "viewAll": "Alle auf signumart.io ansehen",
     "inviteTitle": "Starte deine NFT-Sammlung",
     "inviteDescription": "Entdecke digitale Kunst auf signumart.io. Deine NFTs erscheinen dann hier.",

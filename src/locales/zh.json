@@ -244,6 +244,12 @@
       "notReachable": "无法连接",
       "notAvailable": "不可用"
     },
+    "cache": {
+      "button": "清除缓存",
+      "confirm": "这将删除已保存的图片和 NFT 数据，需要时会重新加载。您的账户和设置将保留。",
+      "done": "缓存已清除。",
+      "error": "无法清除缓存，请重试。"
+    },
     "ipfs": {
       "title": "IPFS 网关",
       "description": "选择图片的加载来源",
@@ -477,6 +483,7 @@
     "nfts": "NFT",
     "nftCount": "{{total}} 个 NFT",
     "nftCountLimited": "显示 {{shown}} 个 NFT，共 {{total}} 个",
+    "registryDelay": "新的 NFT 最多可能需要 15 分钟才会显示在这里。",
     "viewAll": "在 signumart.io 查看全部",
     "inviteTitle": "开启你的 NFT 收藏",
     "inviteDescription": "在 signumart.io 发现数字艺术。你拥有的 NFT 将显示在这里。",

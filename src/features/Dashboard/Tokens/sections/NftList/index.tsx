@@ -29,15 +29,22 @@ export const NftList = () => {
 
   return (
     <View className="w-full flex flex-col gap-4">
-      <Text color="muted" className="font-medium">
-        {t(
-          total > nftIds.length ? "assets.nftCountLimited" : "assets.nftCount",
-          {
-            shown: nftIds.length,
-            total: formatNumber({ value: total }),
-          }
-        )}
-      </Text>
+      <View className="gap-1">
+        <Text color="muted" className="font-medium">
+          {t(
+            total > nftIds.length
+              ? "assets.nftCountLimited"
+              : "assets.nftCount",
+            {
+              shown: nftIds.length,
+              total: formatNumber({ value: total }),
+            }
+          )}
+        </Text>
+        <Text size="extraSmall" color="muted">
+          {t("assets.registryDelay")}
+        </Text>
+      </View>
 
       <View className="w-full flex flex-col gap-3">
         {nftIds.map((nftId) => (
