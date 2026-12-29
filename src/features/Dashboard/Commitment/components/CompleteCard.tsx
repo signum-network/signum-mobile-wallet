@@ -1,26 +1,22 @@
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { useFormContext } from "react-hook-form";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { Text } from "@/components/Text";
 import { Card } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { openTransactionLink } from "@/utils/explorer/openLink";
-import { OperationType, type ManageCommitment } from "../utils/types";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import * as Clipboard from "expo-clipboard";
 
 interface Props {
   transactionId: string;
+  message: string;
 }
 
-export const CompleteCard = ({ transactionId }: Props) => {
+export const CompleteCard = ({ transactionId, message }: Props) => {
   const { t } = useTranslation();
   const { iconColor } = useAppTheme();
-  const { watch } = useFormContext<ManageCommitment>();
-
-  const type = watch("type");
 
   const copyTransactionId = async () => {
     await Clipboard.setStringAsync(transactionId);
@@ -39,11 +35,7 @@ export const CompleteCard = ({ transactionId }: Props) => {
         </Text>
 
         <Text fullWidth className="text-center">
-          {t(
-            type === OperationType.Add
-              ? "commitment.addedCommitmentSuccessFeedback"
-              : "commitment.removedCommitmentSuccessFeedback"
-          )}
+          {message}
         </Text>
 
         <Text fullWidth className="text-center" color="muted">
