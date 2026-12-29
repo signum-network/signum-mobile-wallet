@@ -170,7 +170,6 @@
       "importWatchOnlyHint": "导入只读账户用于监控；无法发起交易。你只能查看该账户的交易。这是对大额钱包的良好安全措施",
       "importWatchOnlySecondHint": "你可以输入 Signum 钱包地址、账户 ID 或别名",
       "importAccountAlreadyExists": "该账户已存在于你的钱包中，请前往账户设置使用它！",
-      "importAccountResolvedAddress": "账户地址：{{address}}",
       "importAccountResolvedName": "账户名称：{{name}}",
       "importAccountResolvedAddressHint": "请核实地址，确保你导入的是正确的账户。",
       "importAccountChecking": "正在查找账户…",

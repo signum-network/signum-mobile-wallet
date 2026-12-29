@@ -170,7 +170,6 @@
       "importWatchOnlyHint": "Importe uma conta de somente visualização para monitorar; não será possível realizar transações. Você apenas poderá ver as transações da conta. É uma boa medida de segurança para carteiras com grande saldo",
       "importWatchOnlySecondHint": "Você pode inserir um endereço Signum, um ID de conta ou até apelidos",
       "importAccountAlreadyExists": "Esta conta já existe na sua carteira; vá para as configurações da conta e use-a",
-      "importAccountResolvedAddress": "Endereço da conta: {{address}}",
       "importAccountResolvedName": "Nome da conta: {{name}}",
       "importAccountResolvedAddressHint": "Verifique o endereço para ter certeza de que está importando a conta correta.",
       "importAccountChecking": "Procurando a conta…",

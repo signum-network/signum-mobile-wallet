@@ -170,7 +170,6 @@
       "importWatchOnlyHint": "Importa una cuenta de solo lectura para supervisar; no podrás realizar transacciones. Solo podrás ver las transacciones de la cuenta. Es una buena medida de seguridad para wallets con gran saldo",
       "importWatchOnlySecondHint": "Puedes introducir una dirección de Signum, un ID de cuenta o incluso alias",
       "importAccountAlreadyExists": "Esta cuenta ya existe en tu wallet; ve a los ajustes de la cuenta y úsala",
-      "importAccountResolvedAddress": "Dirección de la cuenta: {{address}}",
       "importAccountResolvedName": "Nombre de la cuenta: {{name}}",
       "importAccountResolvedAddressHint": "Verifica la dirección para asegurarte de que estás importando la cuenta correcta.",
       "importAccountChecking": "Buscando la cuenta…",
