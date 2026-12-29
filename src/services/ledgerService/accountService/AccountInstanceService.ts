@@ -1,4 +1,10 @@
-import type { GetAccountTransactionsArgs } from "@signumjs/core";
+import {
+  TransactionMiningSubtype,
+  TransactionType,
+  type GetAccountTransactionsArgs,
+  type TransactionId,
+} from "@signumjs/core";
+import type { RewardAssignment } from "@/types/pool";
 import type { LedgerServiceContext } from "../ledgerServiceContext";
 import { LedgerSubService } from "../ledgerSubService";
 import { handleError } from "../handleError";
@@ -66,5 +72,69 @@ export class AccountInstanceService extends LedgerSubService {
         })
         .then((data) => data.transactions[0] ?? undefined)
     );
+  }
+
+  /**
+   * An assignment takes effect some blocks after its confirmation. Until then the node
+   * reports the previous recipient, so the new one is read from the latest assignment.
+   */
+  fetchRewardAssignment(): Promise<RewardAssignment> {
+    const type = TransactionType.Mining;
+    const subtype = TransactionMiningSubtype.RewardRecipientAssignment;
+
+    return handleError(async () => {
+      const { account } = this.context.ledger;
+      const [{ rewardRecipient }, { unconfirmedTransactions }, { transactions }] =
+        await Promise.all([
+          account.getRewardRecipient(this.accountId),
+          account.getUnconfirmedAccountTransactions(this.accountId),
+          account.getAccountTransactionsFromSender({
+            senderId: this.accountId,
+            type,
+            subtype,
+            firstIndex: 0,
+            lastIndex: 0,
+          }),
+        ]);
+
+      const unconfirmed = unconfirmedTransactions.find(
+        (tx) =>
+          tx.type === type &&
+          tx.subtype === subtype &&
+          tx.sender === this.accountId
+      );
+      const latestRecipient = (unconfirmed ?? transactions[0])?.recipient;
+
+      return {
+        recipientId: rewardRecipient,
+        pendingRecipientId:
+          latestRecipient && latestRecipient !== rewardRecipient
+            ? latestRecipient
+            : null,
+      };
+    });
+  }
+
+  joinPool({
+    recipientId,
+    feePlanck,
+    publicKey,
+    signPrivateKey,
+  }: {
+    recipientId: string;
+    feePlanck: string;
+    publicKey: string;
+    signPrivateKey: string;
+  }): Promise<string> {
+    return handleError(async () => {
+      const confirmation = await this.context.ledger.account.setRewardRecipient({
+        recipientId,
+        feePlanck,
+        senderPublicKey: publicKey,
+        senderPrivateKey: signPrivateKey,
+      });
+      // signed with the private key, so it is never an unsigned transaction
+      return (confirmation as TransactionId).transaction;
+    });
   }
 }
