@@ -2,10 +2,12 @@ import {eq} from "drizzle-orm";
 import {useQuery, useQueryClient} from "@tanstack/react-query";
 import {nfts} from "@/db/schema";
 import {useDatabase} from "@/hooks/useDatabase";
+import {useIpfsDocumentCache} from "@/hooks/useIpfsDocumentCache";
 import {useLedgerService} from "@/hooks/useLedgerService";
 import {useNodeHostStore} from "@/hooks/useNodeHostStore";
 import {ipfsGatewayStore} from "@/states/ipfsGatewayStore";
 import {loadNft} from "@/utils/nft/loadNft";
+import {loadNftDescriptor} from "@/utils/nft/loadNftDescriptor";
 import {parseNftDescription} from "@/utils/nft/parseNftDescription";
 import {getNftContractQuery} from "@/utils/nft/nftQueries";
 import {resolveNft} from "@/utils/nft/nftCache";
@@ -16,6 +18,7 @@ import {toIpfsUrl} from "@/utils/toIpsUrl";
  */
 export const useNft = (nftId: string) => {
     const db = useDatabase();
+    const cache = useIpfsDocumentCache();
     const queryClient = useQueryClient();
     const {ledgerService} = useLedgerService();
     const {currentNetwork} = useNodeHostStore();
@@ -34,7 +37,7 @@ export const useNft = (nftId: string) => {
                     loadNft(async () => {
                         const query = getNftContractQuery(ledgerService!.nft, currentNetwork, id);
                         return (await queryClient.fetchQuery(query)).description;
-                    }, gateways),
+                    }, (cid) => loadNftDescriptor(cid, gateways, cache)),
             }),
         enabled: Boolean(ledgerService),
         staleTime: ({state}) => (state.data?.name && state.data.imageCid ? Infinity : 0),

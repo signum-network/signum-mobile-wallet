@@ -12,6 +12,7 @@ export const clearCache = async (
   queryClient: QueryClient
 ): Promise<void> => {
   await db.delete(schema.nfts);
+  await db.delete(schema.ipfsDocuments);
   ownedNftsStore.getState().reset();
   await Promise.all([Image.clearMemoryCache(), Image.clearDiskCache()]);
 

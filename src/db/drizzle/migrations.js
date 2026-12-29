@@ -8,6 +8,7 @@ import m0003 from './0003_acoustic_meteorite.sql';
 import m0004 from './0004_wet_hellion.sql';
 import m0005 from './0005_sticky_longshot.sql';
 import m0006 from './0006_friendly_arachne.sql';
+import m0007 from './0007_nifty_talisman.sql';
 
   export default {
     journal,
@@ -18,7 +19,8 @@ m0002,
 m0003,
 m0004,
 m0005,
-m0006
+m0006,
+m0007
     }
   }
   

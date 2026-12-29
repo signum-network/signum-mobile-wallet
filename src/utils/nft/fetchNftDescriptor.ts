@@ -17,7 +17,9 @@ const nftDescriptorSchema = object().shape({
     attributes: array()
 });
 
+export const parseNftDescriptor = (descriptor: unknown) => nftDescriptorSchema.validate(descriptor);
+
 export async function fetchNftDescriptor(descriptorCid: string, gateways: string[]) {
     const descriptor = await fetchIpfsJson(toIpfsUrl(descriptorCid)!, gateways);
-    return nftDescriptorSchema.validate(descriptor);
+    return parseNftDescriptor(descriptor);
 }

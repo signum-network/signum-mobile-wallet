@@ -1,4 +1,5 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
+import {fetchNftDescriptor} from "@/utils/nft/fetchNftDescriptor";
 import {loadNft} from "@/utils/nft/loadNft";
 
 const DESCRIPTOR = "QmbeZMrkJxFD5cXSjoxiH4g37gAVciN3zMNUcAtv6U1hLb";
@@ -17,7 +18,10 @@ describe("loadNft", () => {
     });
     afterEach(() => vi.unstubAllGlobals());
 
-    const load = (description: object) => loadNft(async () => JSON.stringify(description), GATEWAYS);
+    const load = (description: object) => loadNft(
+        async () => JSON.stringify(description),
+        (cid) => fetchNftDescriptor(cid, GATEWAYS)
+    );
 
     it("needs no ipfs if the contract has name and image", async () => {
         await expect(load({nm: "May", av: {QmImage: "image/webp"}, descriptor: DESCRIPTOR}))
@@ -42,6 +46,6 @@ describe("loadNft", () => {
     });
 
     it("rejects if the contract cannot be read", async () => {
-        await expect(loadNft(async () => { throw new Error("node down"); }, GATEWAYS)).rejects.toThrow("node down");
+        await expect(loadNft(async () => { throw new Error("node down"); }, (cid) => fetchNftDescriptor(cid, GATEWAYS))).rejects.toThrow("node down");
     });
 });

@@ -1,5 +1,6 @@
 import {useQuery} from "@tanstack/react-query";
-import {fetchNftDescriptor} from "@/utils/nft/fetchNftDescriptor";
+import {useIpfsDocumentCache} from "@/hooks/useIpfsDocumentCache";
+import {loadNftDescriptor} from "@/utils/nft/loadNftDescriptor";
 import {ipfsGatewayStore} from "@/states/ipfsGatewayStore";
 import type {Account, Transaction} from "@signumjs/core";
 import {useMemo} from "react";
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export const useNftMetaData = ({transaction, account}: Props) => {
+    const cache = useIpfsDocumentCache();
     const gateways = ipfsGatewayStore((state) => state.gateways);
 
     const descriptorCid = useMemo(() => {
@@ -24,7 +26,7 @@ export const useNftMetaData = ({transaction, account}: Props) => {
 
     const {data: nftMetaData, isLoading, error} = useQuery({
         queryKey: ["fetchNftDescriptor", descriptorCid, gateways],
-        queryFn: () => fetchNftDescriptor(descriptorCid!, gateways),
+        queryFn: () => loadNftDescriptor(descriptorCid!, gateways, cache),
         enabled: Boolean(descriptorCid),
         retry: 1,
         retryDelay: 1000

@@ -1,6 +1,6 @@
 import {QueryClient} from "@tanstack/react-query";
 import {beforeEach, describe, expect, it, vi} from "vitest";
-import {nfts} from "@/db/schema";
+import {ipfsDocuments, nfts} from "@/db/schema";
 
 const {clearDiskCache, clearMemoryCache} = vi.hoisted(() => ({
     clearDiskCache: vi.fn(async () => true),
@@ -28,7 +28,7 @@ describe("clearCache", () => {
 
         await clearCache(db as any, client);
 
-        expect(db.delete.mock.calls).toEqual([[nfts]]);
+        expect(db.delete.mock.calls).toEqual([[nfts], [ipfsDocuments]]);
         expect(ownedNftsStore.getState().lists).toEqual({});
         expect(clearDiskCache).toHaveBeenCalled();
         expect(clearMemoryCache).toHaveBeenCalled();
