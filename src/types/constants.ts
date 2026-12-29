@@ -49,6 +49,15 @@ export const PUBLIC_IPFS_DEFAULT_GATEWAYS = [
 
 export const PUBLIC_IPFS_GATEWAY_TIMEOUT = 10_000;
 
+// Contracts that map NFTs to their owners, maintained by signumart.io
+export const PUBLIC_NFT_REGISTRY_MAINNET_ID = "7396805537704757103";
+export const PUBLIC_NFT_REGISTRY_TESTNET_ID = "3052403451970700064";
+
+export const PUBLIC_NFT_LIST_LIMIT = 20;
+
+export const PUBLIC_SIGNUM_ART_MAINNET_URL = "https://www.signumart.io";
+export const PUBLIC_SIGNUM_ART_TESTNET_URL = "https://test.signumart.io";
+
 // Constants of predefined keys for Expo Secure Store
 
 export const SECURE_STORE_PIN_KEY = "PIN_KEY";

@@ -4,6 +4,7 @@ import { AccountService } from "./accountService";
 import { NodeService } from "./nodeService";
 import { TokenService } from "./tokenService";
 import { AliasService } from "./aliasService";
+import { NftService } from "./nftService";
 
 export class LedgerService {
   private readonly ledger: Ledger;
@@ -11,6 +12,7 @@ export class LedgerService {
   private readonly nodeService: NodeService;
   private readonly tokenService: TokenService;
   private readonly aliasService: AliasService;
+  private readonly nftService: NftService;
 
   constructor(private nodeHost: string) {
     this.ledger = LedgerClientFactory.createClient({
@@ -25,6 +27,7 @@ export class LedgerService {
     this.nodeService = new NodeService(context);
     this.tokenService = new TokenService(context);
     this.aliasService = new AliasService(context);
+    this.nftService = new NftService(context);
   }
 
 
@@ -51,5 +54,9 @@ export class LedgerService {
 
   get alias() : AliasService {
       return this.aliasService;
+  }
+
+  get nft(): NftService {
+    return this.nftService;
   }
 }
