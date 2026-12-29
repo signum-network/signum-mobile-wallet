@@ -1,27 +1,39 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import * as Linking from "expo-linking";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { useNft } from "@/hooks/useNft";
+import { useNftSale } from "@/hooks/useNftSale";
 import { useNodeHostStore } from "@/hooks/useNodeHostStore";
 import { IpfsImage } from "@/components/IpfsImage";
 import { Skeleton } from "@/components/Skeleton";
 import { Text } from "@/components/Text";
+import type { NftSale } from "@/utils/nft/getNftSale";
 import { getThumbnailStatus } from "@/utils/nft/getThumbnailStatus";
 import { getNftUrl } from "@/utils/nft/signumArtUrls";
 import { NftPrice } from "./NftPrice";
 
-export const NFT_IMAGE_SIZE = 88;
+export const NFT_IMAGE_SIZE = 72;
+
+const STATUS_TEXT: Record<NftSale["type"], string> = {
+  sale: "assets.forSale",
+  auction: "assets.auction",
+  auctionEnded: "assets.auctionEnded",
+  none: "assets.notForSale",
+};
 
 interface Props {
   nftId: string;
 }
 
 export const NftCard = ({ nftId }: Props) => {
+  const { t } = useTranslation();
   const { iconColor, tokens } = useAppTheme();
   const { isTestnet } = useNodeHostStore();
   const { name, image, isLoading } = useNft(nftId);
+  const sale = useNftSale(nftId);
   const [loadedImage, setLoadedImage] = useState<string | null>(null);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const thumbnail = getThumbnailStatus({
@@ -57,7 +69,7 @@ export const NftCard = ({ nftId }: Props) => {
           />
         )}
         {thumbnail === "missing" && (
-          <Ionicons name="image-outline" size={32} color={iconColor.muted} />
+          <Ionicons name="image-outline" size={28} color={iconColor.muted} />
         )}
 
         {image && (
@@ -75,11 +87,20 @@ export const NftCard = ({ nftId }: Props) => {
         )}
       </View>
 
-      <View className="flex-1 justify-center gap-1 px-4 py-2">
-        <Text className="font-medium" numberOfLines={1}>
-          {title}
-        </Text>
-        <NftPrice nftId={nftId} />
+      <View className="flex-1 flex flex-row items-center gap-3 px-3 py-2">
+        <View className="flex-1 gap-1">
+          <Text className="font-medium" numberOfLines={2}>
+            {title}
+          </Text>
+          {/* The blank keeps the title in place, while the status is unknown */}
+          <Text size="small" color="muted" numberOfLines={1}>
+            {sale ? t(STATUS_TEXT[sale.type]) : " "}
+          </Text>
+        </View>
+
+        {sale && "pricePlanck" in sale && (
+          <NftPrice pricePlanck={sale.pricePlanck} />
+        )}
       </View>
     </Pressable>
   );

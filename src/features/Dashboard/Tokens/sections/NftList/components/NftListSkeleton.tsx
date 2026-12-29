@@ -23,9 +23,15 @@ export const NftListSkeleton = () => {
             }}
           >
             <Skeleton style={{ width: NFT_IMAGE_SIZE, height: NFT_IMAGE_SIZE }} />
-            <View className="flex-1 justify-center gap-2 px-4 py-2">
-              <Skeleton style={{ width: "70%", height: 14, borderRadius: 4 }} />
-              <Skeleton style={{ width: "40%", height: 12, borderRadius: 4 }} />
+            <View className="flex-1 flex flex-row items-center justify-between px-3">
+              <View className="gap-2">
+                <Skeleton style={{ width: 120, height: 14, borderRadius: 4 }} />
+                <Skeleton style={{ width: 60, height: 12, borderRadius: 4 }} />
+              </View>
+              <View className="items-end gap-2">
+                <Skeleton style={{ width: 80, height: 14, borderRadius: 4 }} />
+                <Skeleton style={{ width: 40, height: 12, borderRadius: 4 }} />
+              </View>
             </View>
           </View>
         ))}
