@@ -480,6 +480,10 @@
     "inviteTitle": "Empieza tu colección de NFTs",
     "inviteDescription": "Descubre arte digital en signumart.io. Los NFTs que poseas aparecerán aquí.",
     "inviteAction": "Explorar signumart.io",
+    "forSale": "En venta",
+    "auction": "Subasta",
+    "auctionEnded": "Subasta finalizada",
+    "notForSale": "No está en venta",
     "loadError": "No se pudieron cargar tus NFTs. Comprueba tu conexión o el nodo e inténtalo de nuevo.",
     "retry": "Reintentar"
   },

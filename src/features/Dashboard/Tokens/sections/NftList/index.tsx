@@ -1,4 +1,4 @@
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import * as Linking from "expo-linking";
 import { useNodeHostStore } from "@/hooks/useNodeHostStore";
@@ -9,6 +9,7 @@ import { Text } from "@/components/Text";
 import { getOwnedNftsUrl } from "@/utils/nft/signumArtUrls";
 import { NftCard } from "./components/NftCard";
 import { NftInvite } from "./components/NftInvite";
+import { NftListSkeleton } from "./components/NftListSkeleton";
 import { NftLoadError } from "./components/NftLoadError";
 
 export const NftList = () => {
@@ -18,7 +19,7 @@ export const NftList = () => {
   const { status, nftIds, total, retry } = useOwnedNfts();
 
   if (status === "loading") {
-    return <ActivityIndicator size="large" className="self-center py-16" />;
+    return <NftListSkeleton />;
   }
 
   if (status === "error") return <NftLoadError onRetry={retry} />;
@@ -31,7 +32,7 @@ export const NftList = () => {
         {t("assets.nftCount", { total })}
       </Text>
 
-      <View className="w-full flex flex-row flex-wrap justify-between gap-y-4">
+      <View className="w-full flex flex-col gap-3">
         {nftIds.map((nftId) => (
           <NftCard key={nftId} nftId={nftId} />
         ))}

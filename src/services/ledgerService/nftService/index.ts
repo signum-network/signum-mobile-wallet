@@ -3,6 +3,7 @@ import {
     PUBLIC_NFT_REGISTRY_MAINNET_ID,
     PUBLIC_NFT_REGISTRY_TESTNET_ID,
 } from "@/types/constants";
+import {getNftSale, type NftSale} from "@/utils/nft/getNftSale";
 import {LedgerSubService} from "../ledgerSubService";
 import {handleError} from "../handleError";
 
@@ -52,6 +53,20 @@ export class NftService extends LedgerSubService {
         return handleError<string>(async () => {
             const {description} = await this.context.ledger.contract.getContract(nftId);
             return description;
+        });
+    }
+
+    /**
+     * Whether an NFT is for sale, and its current price
+     */
+    fetchSale(nftId: string) {
+        return handleError<NftSale>(async () => {
+            const {contract, network} = this.context.ledger;
+            const [{machineData}, {numberOfBlocks}] = await Promise.all([
+                contract.getContract(nftId),
+                network.getBlockchainStatus(),
+            ]);
+            return getNftSale(machineData, numberOfBlocks);
         });
     }
 }

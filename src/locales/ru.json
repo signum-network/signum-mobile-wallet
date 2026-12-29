@@ -480,6 +480,10 @@
     "inviteTitle": "Начните свою коллекцию NFT",
     "inviteDescription": "Откройте для себя цифровое искусство на signumart.io. Ваши NFT появятся здесь.",
     "inviteAction": "Перейти на signumart.io",
+    "forSale": "Продаётся",
+    "auction": "Аукцион",
+    "auctionEnded": "Аукцион завершён",
+    "notForSale": "Не продаётся",
     "loadError": "Не удалось загрузить ваши NFT. Проверьте соединение или узел и попробуйте снова.",
     "retry": "Повторить"
   },
