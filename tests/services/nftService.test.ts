@@ -4,8 +4,9 @@ import {NftService} from "@/services/ledgerService/nftService";
 
 const query = vi.fn();
 const getContract = vi.fn();
+const getBlockchainStatus = vi.fn();
 const service = new NftService({
-    ledger: {service: {query}, contract: {getContract}},
+    ledger: {service: {query}, contract: {getContract}, network: {getBlockchainStatus}},
 } as unknown as LedgerServiceContext);
 
 const respond = (keyValues: {key2: string; value: string}[], count: string) => {
@@ -20,6 +21,8 @@ describe("NftService", () => {
     beforeEach(() => {
         query.mockReset();
         getContract.mockReset();
+        getBlockchainStatus.mockReset();
+        getBlockchainStatus.mockResolvedValue({numberOfBlocks: 1000, lastBlockchainFeederHeight: 1001});
     });
 
     it("reads list and count of an owner from the mainnet registry", async () => {
@@ -54,6 +57,18 @@ describe("NftService", () => {
             if (method === failing) throw new Error("node down");
             return method === "getATMapValues" ? {keyValues: []} : {value: "0"};
         });
+        await expect(service.fetchOwnedNfts("42", false)).rejects.toThrow("node down");
+    });
+
+    it("rejects if the node lags behind, as it may not know the registry yet", async () => {
+        respond([], "0");
+        getBlockchainStatus.mockResolvedValue({numberOfBlocks: 1000, lastBlockchainFeederHeight: 1002});
+        await expect(service.fetchOwnedNfts("42", false)).rejects.toThrow();
+    });
+
+    it("rejects if the state of the node is unknown", async () => {
+        respond([], "0");
+        getBlockchainStatus.mockRejectedValue(new Error("node down"));
         await expect(service.fetchOwnedNfts("42", false)).rejects.toThrow("node down");
     });
 

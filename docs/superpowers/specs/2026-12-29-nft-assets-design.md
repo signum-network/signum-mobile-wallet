@@ -44,7 +44,9 @@ same as on mainnet). It has the same creator address and contains entries.
 
 ## Caching
 
-- **Thumbnails:** expo-image's disk cache, keyed by CID, so an image stays cached when the gateway changes.
+- **Thumbnails:** expo-image's disk cache, stored per gateway URL. A cached copy from any gateway in the list is
+  used first. Only removing a gateway makes its images download again. Storing them by CID is not safe: Android
+  also caches a gateway's broken response, which would then block the image for all gateways.
   The system may clear this cache when storage runs low; images are then downloaded again.
 - **Name and image CID:** stored in a new SQLite table `nfts`, like token metadata today. They never change
   for an NFT. Without them, older NFTs would need IPFS on every start just to find their thumbnail.
@@ -79,6 +81,8 @@ same as on mainnet). It has the same creator address and contains entries.
 
 - Settings page "IPFS Gateways": ordered list with add, remove, move up, move down, and reset.
 - Gateways are tried in order. An error or 10 seconds without an answer moves on to the next.
+  Four images load at once; waiting for a turn does not count. The last gateway is given all the time it needs.
+- Failed images are tried again once the gateways change or the connection is back.
 - Only `https` URLs, no duplicates. The last remaining gateway cannot be removed.
 - Defaults: `ipfs.orbitor.dev`, `gateway.pinata.cloud`, `ipfs.filebase.io`, `ipfs.io`.
   `ipfs.io` is the only gateway today, and it answered every test request with 429.

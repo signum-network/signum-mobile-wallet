@@ -1,8 +1,9 @@
 import {View, Pressable} from "react-native";
 import {router} from "expo-router";
 import {useTranslation} from "react-i18next";
+import {useIpfsRetryKey} from "@/hooks/useIpfsRetryKey";
 import {IpfsImage} from "@/components/IpfsImage";
-import {useMemo, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
 import {src44} from "@signumjs/standards";
 import {useAppTheme} from "@/hooks/useAppTheme";
 import {useWalletAccount} from "@/hooks/useWalletAccount";
@@ -34,6 +35,11 @@ export const AccountSwitcherFancy = ({href}: Props) => {
     const [avatarLoaded, setAvatarLoaded] = useState(false);
     const [avatarLoadError, setAvatarLoadError] = useState(false);
     const [backgroundLoadError, setBackgroundLoadError] = useState(false);
+    const retryKey = useIpfsRetryKey();
+    useEffect(() => {
+        setAvatarLoadError(false);
+        setBackgroundLoadError(false);
+    }, [retryKey]);
 
     const images = useMemo(() => {
         if (loading || !description) return null;

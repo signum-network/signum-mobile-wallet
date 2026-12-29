@@ -19,13 +19,15 @@ export class NftService extends LedgerSubService {
     /**
      * Reads the NFTs of an account from the ownership registry contract.
      * The registry lags a few minutes behind the NFT contracts.
+     * Rejects if the node is not synced: it may not know the registry yet, and would report no NFTs at all.
      */
     fetchOwnedNfts(accountId: string, isTestnet: boolean): Promise<OwnedNfts> {
         return handleError<OwnedNfts>(async () => {
-            const {service} = this.context.ledger;
+            const {service, network} = this.context.ledger;
             const at = isTestnet ? PUBLIC_NFT_REGISTRY_TESTNET_ID : PUBLIC_NFT_REGISTRY_MAINNET_ID;
 
-            const [{keyValues}, {value}] = await Promise.all([
+            const [{numberOfBlocks, lastBlockchainFeederHeight}, {keyValues}, {value}] = await Promise.all([
+                network.getBlockchainStatus(),
                 // Queried directly, as SignumJS supports neither value filter nor paging here
                 service.query<{ keyValues: { key2: string; value: string }[] }>("getATMapValues", {
                     at,
@@ -36,6 +38,10 @@ export class NftService extends LedgerSubService {
                 }),
                 service.query<{ value: string }>("getATMapValue", {at, key1: COUNT_MAP, key2: accountId}),
             ]);
+
+            if (lastBlockchainFeederHeight - numberOfBlocks > 1) {
+                throw new Error("Node is not synced");
+            }
 
             const nftIds = keyValues.filter((entry) => entry.value === OWNED).map(({key2}) => key2);
             return {nftIds, total: Math.max(Number(value) || 0, nftIds.length)};

@@ -1,5 +1,6 @@
 import type {Account, Transaction} from "@signumjs/core";
-import {useMemo, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
+import {useIpfsRetryKey} from "@/hooks/useIpfsRetryKey";
 import {IpfsImage} from "@/components/IpfsImage";
 import {Card} from "@/components/Card";
 import clsx from "clsx";
@@ -19,6 +20,8 @@ export function NftDescriptor({transaction, account, label}: Props) {
 
     const {t} = useTranslation();
     const [imageError, setImageError] = useState(false);
+    const retryKey = useIpfsRetryKey();
+    useEffect(() => setImageError(false), [retryKey]);
     const {nftMetaData, isLoading, error} = useNftMetaData({transaction, account});
 
     const ipfsImageUrl = useMemo(() => {
