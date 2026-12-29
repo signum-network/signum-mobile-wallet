@@ -13,6 +13,7 @@ const KEYS = [
     "assets.tokens",
     "assets.nfts",
     "assets.nftCount",
+    "assets.nftCountLimited",
     "assets.viewAll",
     "assets.inviteTitle",
     "assets.inviteDescription",

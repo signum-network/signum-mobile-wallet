@@ -476,6 +476,7 @@
     "tokens": "Tokens",
     "nfts": "NFTs",
     "nftCount": "{{total}} NFTs",
+    "nftCountLimited": "Mostrando {{shown}} de {{total}} NFTs",
     "viewAll": "Ver todos em signumart.io",
     "inviteTitle": "Comece sua coleção de NFTs",
     "inviteDescription": "Descubra arte digital em signumart.io. Os NFTs que você possui aparecerão aqui.",

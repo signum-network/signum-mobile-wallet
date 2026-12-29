@@ -476,6 +476,7 @@
     "tokens": "代币",
     "nfts": "NFT",
     "nftCount": "{{total}} 个 NFT",
+    "nftCountLimited": "显示 {{shown}} 个 NFT，共 {{total}} 个",
     "viewAll": "在 signumart.io 查看全部",
     "inviteTitle": "开启你的 NFT 收藏",
     "inviteDescription": "在 signumart.io 发现数字艺术。你拥有的 NFT 将显示在这里。",

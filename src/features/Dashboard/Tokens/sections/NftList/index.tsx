@@ -6,6 +6,7 @@ import { useOwnedNfts } from "@/hooks/useOwnedNfts";
 import { useWalletAccount } from "@/hooks/useWalletAccount";
 import { Button } from "@/components/Button";
 import { Text } from "@/components/Text";
+import { formatNumber } from "@/utils/formatNumber";
 import { getOwnedNftsUrl } from "@/utils/nft/signumArtUrls";
 import { NftCard } from "./components/NftCard";
 import { NftInvite } from "./components/NftInvite";
@@ -29,7 +30,13 @@ export const NftList = () => {
   return (
     <View className="w-full flex flex-col gap-4">
       <Text color="muted" className="font-medium">
-        {t("assets.nftCount", { total })}
+        {t(
+          total > nftIds.length ? "assets.nftCountLimited" : "assets.nftCount",
+          {
+            shown: nftIds.length,
+            total: formatNumber({ value: total }),
+          }
+        )}
       </Text>
 
       <View className="w-full flex flex-col gap-3">
