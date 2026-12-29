@@ -15,10 +15,10 @@ import { asRSAddress } from "@/utils/account/asRSAddress";
 import {
   getPreviewStatus,
   previewAccountId,
+  suggestWalletName,
 } from "@/utils/account/accountPreview";
 
 const LOOKUP_DELAY_MS = 600;
-const MAX_NAME_LENGTH = 30;
 
 export const ResolvedAccountCard = () => {
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ export const ResolvedAccountCard = () => {
 
   // Only watch-only input is passed on as typed (alias), never a seed phrase
   const lookupInput = derivedAccountId ?? (isMnemonic ? "" : account.trim());
-  const debouncedInput = useDebouncedValue(lookupInput, LOOKUP_DELAY_MS);
+  const debouncedInput = useDebouncedValue(lookupInput, LOOKUP_DELAY_MS, "");
   const {
     account: resolvedAccount,
     isPending,
@@ -57,18 +57,15 @@ export const ResolvedAccountCard = () => {
   });
 
   const foundAccount = status === "found" ? resolvedAccount : null;
-  const foundName = (foundAccount?.aliasName || foundAccount?.name || "").trim();
+  const foundName = foundAccount?.aliasName || foundAccount?.name || "";
 
   useEffect(() => {
     // Do not overwrite if user already typed something
     if (isWalletNameDirty) return;
-    if (status === "checking" || status === "unreachable") return;
 
-    // An empty name also clears the one filled in for a previous input
-    const walletName =
-      foundName.length > MAX_NAME_LENGTH
-        ? `${foundName.slice(0, MAX_NAME_LENGTH)}…`
-        : foundName;
+    const walletName = suggestWalletName(status, foundName);
+    if (walletName === null) return;
+
     setValue("walletName", walletName, {
       shouldValidate: false,
       shouldDirty: false,

@@ -64,3 +64,20 @@ export const getPreviewStatus = ({
   if (isPaused) return "unreachable";
   return isPending ? "checking" : "notFound";
 };
+
+const MAX_WALLET_NAME_LENGTH = 30;
+
+/**
+ * Wallet name to fill in for the current input, or null to leave it as is.
+ * Empty clears a name that was filled in for a previous input.
+ */
+export const suggestWalletName = (
+  status: PreviewStatus,
+  foundName: string
+): string | null => {
+  if (status === "checking") return null;
+  const name = foundName.trim();
+  return name.length > MAX_WALLET_NAME_LENGTH
+    ? `${name.slice(0, MAX_WALLET_NAME_LENGTH)}…`
+    : name;
+};

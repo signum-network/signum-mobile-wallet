@@ -7,6 +7,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import type { BarcodeScanningResult } from "expo-camera";
 import { accountImportSchema } from "./utils/schemas";
 import type { AccountImport } from "./utils/types";
+import { switchAccountType } from "./utils/switchAccountType";
 import { AccountWizardContainer } from "../components/AccountWizardContainer";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { useAccountStore } from "@/hooks/useAccountStore";
@@ -61,20 +62,18 @@ export const ImportScreen = () => {
         },
     });
 
-    const { watch, setValue, resetField, handleSubmit } = methods;
+    const { watch, setValue, handleSubmit } = methods;
 
     const type = watch("type");
     const isAccountTypeMnemonic = type === AccountType.mnemonic;
     const isAccountTypeWatchOnly = type === AccountType.watchOnly;
 
-    const setMnemonicMode = () => setValue("type", AccountType.mnemonic);
-    const setWatchOnlyMode = () => setValue("type", AccountType.watchOnly);
-
-    useEffect(() => {
-        resetField("account");
-        resetField("isAccountValid");
-        setValue("mnemonicAccountAgreement", false);
-    }, [type]);
+    const setMnemonicMode = () => {
+        if (!isAccountTypeMnemonic) switchAccountType(methods, AccountType.mnemonic);
+    };
+    const setWatchOnlyMode = () => {
+        if (!isAccountTypeWatchOnly) switchAccountType(methods, AccountType.watchOnly);
+    };
 
     const onCodeScanned = (code: BarcodeScanningResult) => {
         setValue("account", code.data);

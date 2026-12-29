@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 
-export const useDebouncedValue = <T>(value: T, delayMs: number): T => {
-  const [debouncedValue, setDebouncedValue] = useState(value);
+/** Starts with `initialValue`, so the very first value is delayed as well. */
+export const useDebouncedValue = <T>(
+  value: T,
+  delayMs: number,
+  initialValue: T
+): T => {
+  const [debouncedValue, setDebouncedValue] = useState(initialValue);
 
   useEffect(() => {
     const timeout = setTimeout(() => setDebouncedValue(value), delayMs);

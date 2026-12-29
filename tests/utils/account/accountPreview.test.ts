@@ -7,6 +7,7 @@ import {
     isResolvable,
     isUnknownAccountError,
     previewAccountId,
+    suggestWalletName,
 } from "@/utils/account/accountPreview";
 
 // the app does this at startup with its native adapter
@@ -73,5 +74,22 @@ describe("getPreviewStatus", () => {
         ["unreachable", {error: new Error("Network request failed")}],
     ])("is %s for %o", (status, change) => {
         expect(getPreviewStatus({...settled, ...change})).toBe(status);
+    });
+});
+
+describe("suggestWalletName", () => {
+    it("keeps the current name while checking", () => {
+        expect(suggestWalletName("checking", "")).toBeNull();
+    });
+
+    it("drops a name that belonged to an earlier input", () => {
+        expect(suggestWalletName("notFound", "")).toBe("");
+        expect(suggestWalletName("unreachable", "")).toBe("");
+        expect(suggestWalletName("idle", "")).toBe("");
+    });
+
+    it("suggests the found name, shortened to 30 characters", () => {
+        expect(suggestWalletName("found", " Alice ")).toBe("Alice");
+        expect(suggestWalletName("found", "a".repeat(31))).toBe(`${"a".repeat(30)}…`);
     });
 });
