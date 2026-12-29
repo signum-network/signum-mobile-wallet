@@ -17,3 +17,9 @@ export interface PoolStatus {
   state: "live" | "offline" | "unknown";
   feePercent: number | null;
 }
+
+export interface RewardAssignment {
+  recipientId: string;
+  /** Recipient of a change that is not in effect yet */
+  pendingRecipientId: string | null;
+}
