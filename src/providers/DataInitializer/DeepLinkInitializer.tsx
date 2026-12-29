@@ -8,7 +8,10 @@ import {useAccountStore} from "@/hooks/useAccountStore";
 import {useAppStore} from "@/hooks/useAppStore";
 import {pendingDeepLinkStore} from "@/states/pendingDeepLinkStore";
 
-const EXPO_DEVELOPMENT_CLIENT = "expo-development-client";
+const EXPO_DEVELOPMENT_CLIENT_URL = /^signum:\/\/expo-development-client(?=[:/?#]|$)/i;
+
+const isWalletDeepLink = (url: string) =>
+    url.startsWith("signum://") && !EXPO_DEVELOPMENT_CLIENT_URL.test(url);
 
 export const DeepLinkInitializer = () => {
     const router = useRouter();
@@ -18,35 +21,33 @@ export const DeepLinkInitializer = () => {
     const {t} = useTranslation();
     const {setPendingDeepLink, pendingDeepLink} = pendingDeepLinkStore();
     const [routingRequested, setRoutingRequested] = useState(false);
-    const lastProcessedUrl = useRef<string | null>(null);
     const handleDeepLinkRef = useRef<(url: string) => void>(() => {});
     const [appState, setAppState] = useState<AppStateStatus>(AppState.currentState);
 
     useEffect(() => {
         const sub = AppState.addEventListener("change", setAppState);
+        setAppState(AppState.currentState);
         return () => sub.remove();
     }, []);
 
     useEffect(() => {
-
-        // Handle deep link when app opens from closed state
-        Linking.getInitialURL().then((url) => {
-            if (url && url !== lastProcessedUrl.current) {
-                lastProcessedUrl.current = url;
-                handleDeepLinkRef.current(url);
-            }
-        })
-
-        // Handle deep link when app is already open
+        let receivedUrlEvent = false;
+        let disposed = false;
         const subscription = Linking.addEventListener("url", ({url}) => {
-            console.log('[DeepLink] Received URL:', url);
-            if (url !== lastProcessedUrl.current) {
-                lastProcessedUrl.current = url;
-                handleDeepLinkRef.current(url);
-            }
-
+            if (!isWalletDeepLink(url)) return;
+            receivedUrlEvent = true;
+            handleDeepLinkRef.current(url);
         });
-        return () => subscription.remove();
+
+        // An incoming URL event takes precedence over a late initial URL.
+        Linking.getInitialURL().then((url) => {
+            if (!disposed && !receivedUrlEvent && url) handleDeepLinkRef.current(url);
+        }).catch((error) => console.warn("[DeepLink] Could not read initial URL", error));
+
+        return () => {
+            disposed = true;
+            subscription.remove();
+        };
     }, []);
 
     useEffect(() => {
@@ -60,7 +61,7 @@ export const DeepLinkInitializer = () => {
 
     const handleDeepLink = useCallback((url: string) => {
         try {
-            if (!url.startsWith("signum://") || url.includes(EXPO_DEVELOPMENT_CLIENT)) {
+            if (!isWalletDeepLink(url)) {
                 return;
             }
 
