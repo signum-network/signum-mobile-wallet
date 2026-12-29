@@ -173,6 +173,9 @@
       "importAccountResolvedAddress": "Adresse du compte : {{address}}",
       "importAccountResolvedName": "Nom du compte : {{name}}",
       "importAccountResolvedAddressHint": "Veuillez vérifier l'adresse pour vous assurer d'importer le bon compte.",
+      "importAccountChecking": "Recherche du compte…",
+      "importAccountFound": "Compte trouvé",
+      "importAccountNotFound": "Aucun compte trouvé à cette adresse. Vérifiez que votre phrase ne contient pas de fautes de frappe. S'il s'agit d'un nouveau compte, vous pouvez continuer.",
       "importAccountUseCustomPassphrase": "Passphrase personnalisée",
       "importAccountCustomPassphraseHint": "Activez cette option pour saisir des passphrase personnalisées. Les majuscules/minuscules et les caractères spéciaux seront conservés."
     },

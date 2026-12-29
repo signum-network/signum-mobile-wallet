@@ -173,6 +173,9 @@
       "importAccountResolvedAddress": "账户地址：{{address}}",
       "importAccountResolvedName": "账户名称：{{name}}",
       "importAccountResolvedAddressHint": "请核实地址，确保你导入的是正确的账户。",
+      "importAccountChecking": "正在查找账户…",
+      "importAccountFound": "已找到账户",
+      "importAccountNotFound": "未找到该地址对应的账户。请检查助记词是否有输入错误。如果这是新账户，你可以继续。",
       "importAccountUseCustomPassphrase": "自定义密码短语",
       "importAccountCustomPassphraseHint": "启用此选项以输入自定义密码短语。大小写字母和特殊字符将被保留。"
     },

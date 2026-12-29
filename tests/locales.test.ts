@@ -44,6 +44,9 @@ const KEYS = [
     "settings.ipfs.resetConfirm",
     "settings.ipfs.moveUp",
     "settings.ipfs.moveDown",
+    "accountWizard.importAccount.importAccountChecking",
+    "accountWizard.importAccount.importAccountFound",
+    "accountWizard.importAccount.importAccountNotFound",
 ];
 
 const lookup = (texts: object, key: string) =>

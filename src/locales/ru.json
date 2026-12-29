@@ -173,6 +173,9 @@
       "importAccountResolvedAddress": "Адрес аккаунта: {{address}}",
       "importAccountResolvedName": "Имя аккаунта: {{name}}",
       "importAccountResolvedAddressHint": "Проверьте адрес, чтобы убедиться, что вы импортируете правильный аккаунт.",
+      "importAccountChecking": "Поиск аккаунта…",
+      "importAccountFound": "Аккаунт найден",
+      "importAccountNotFound": "По этому адресу аккаунт не найден. Проверьте фразу на опечатки. Если это новый аккаунт, вы можете продолжить.",
       "importAccountUseCustomPassphrase": "Пользовательская фраза-пароль",
       "importAccountCustomPassphraseHint": "Включите эту опцию, чтобы вводить пользовательские фразы-пароли. Регистр символов и специальные символы будут сохранены."
     },
