@@ -2,6 +2,7 @@ import {useNodeHostStore} from "@/hooks/useNodeHostStore";
 import {useLedgerService} from "@/hooks/useLedgerService";
 import {useQuery} from "@tanstack/react-query";
 import {Address} from "@signumjs/core";
+import {isResolvable, isUnknownAccountError} from "@/utils/account/accountPreview";
 
 /**
  * Tries to resolve various input strings to account
@@ -11,7 +12,7 @@ import {Address} from "@signumjs/core";
 export const useQueryAccountResolver = (accountString: string) => {
     const {currentNetwork} = useNodeHostStore()
     const {ledgerService} = useLedgerService()
-    const {data: account, isLoading, error} = useQuery({
+    const {data: account, isLoading, isPending, fetchStatus, error} = useQuery({
             queryKey: ['resolveAccount', accountString, currentNetwork],
             queryFn: async () => {
                 if (!ledgerService) return null;
@@ -35,9 +36,11 @@ export const useQueryAccountResolver = (accountString: string) => {
                 const account = await ledgerService.account.fetchAccount(resolvedAccountId)
                 return {...account, aliasName}
             },
-            enabled: Boolean(accountString) && accountString.length > 2  && accountString !== "0" && Boolean(ledgerService),
+            enabled: isResolvable(accountString) && Boolean(ledgerService),
+            // an unknown account stays unknown, so only retry node failures
+            retry: (failureCount, error) => !isUnknownAccountError(error) && failureCount < 1,
         }
     )
 
-    return {account, isLoading, error}
+    return {account, isLoading, isPending, isPaused: fetchStatus === "paused", error}
 }
