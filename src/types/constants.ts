@@ -41,6 +41,16 @@ export const PUBLIC_CURRENT_OS = process.env.EXPO_OS as "ios" | "android";
 
 export const PUBLIC_IPFS_GATEWAY = "https://ipfs.io/ipfs";
 
+// Tried in this order. ipfs.io is last, as it rejects requests by rate limit quite often
+export const PUBLIC_IPFS_DEFAULT_GATEWAYS = [
+  "https://ipfs.orbitor.dev/ipfs",
+  "https://gateway.pinata.cloud/ipfs",
+  "https://ipfs.filebase.io/ipfs",
+  "https://ipfs.io/ipfs",
+];
+
+export const PUBLIC_IPFS_GATEWAY_TIMEOUT = 10_000;
+
 // Constants of predefined keys for Expo Secure Store
 
 export const SECURE_STORE_PIN_KEY = "PIN_KEY";
