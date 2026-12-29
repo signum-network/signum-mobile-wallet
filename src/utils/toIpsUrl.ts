@@ -1,7 +1,6 @@
-import {PUBLIC_IPFS_GATEWAY} from "@/types/constants";
-
+/**
+ * Creates a gateway independent uri. Use IpfsImage or fetchIpfsJson to load it.
+ */
 export function toIpfsUrl(cid?: string | null) {
-    if (!cid) return null;
-    const base = String(PUBLIC_IPFS_GATEWAY).replace(/\/+$/, ""); // trim trailing /
-    return `${base}/${cid}`;
+    return cid ? `ipfs://${cid}` : null;
 }

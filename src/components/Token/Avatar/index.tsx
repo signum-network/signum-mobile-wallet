@@ -1,8 +1,8 @@
 import {useMemo, useRef, useState} from "react";
 import {View} from "react-native";
-import {Image} from "expo-image";
+import {IpfsImage} from "@/components/IpfsImage";
 import clsx from "clsx";
-import {PUBLIC_IPFS_GATEWAY} from "@/types/constants";
+import {toIpfsUrl} from "@/utils/toIpsUrl";
 import {useTokenTransactionalData} from "@/hooks/useTokenTransactionalData";
 import {Text} from "@/components/Text";
 import HashIconAvatarNativeSVG from "@/components/Account/Avatar/HashIconNativeSVG";
@@ -32,7 +32,7 @@ export const TokenAvatar = ({
     const ipfsImage = useMemo(() => {
         if (isLoading) return null;
         if (avatarIpfsHash) {
-            return `${PUBLIC_IPFS_GATEWAY}/${avatarIpfsHash}`;
+            return toIpfsUrl(avatarIpfsHash);
         }
         return null;
     }, [isLoading, avatarIpfsHash]);
@@ -46,7 +46,7 @@ export const TokenAvatar = ({
             ])}
         >
             {ipfsImage && (
-                <Image
+                <IpfsImage
                     source={ipfsImage}
                     contentFit="cover"
                     cachePolicy="memory-disk"

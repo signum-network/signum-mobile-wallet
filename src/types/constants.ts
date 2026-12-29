@@ -39,8 +39,6 @@ export const PUBLIC_SIGNUM_EXPLORER_TESTNET_URL =
 
 export const PUBLIC_CURRENT_OS = process.env.EXPO_OS as "ios" | "android";
 
-export const PUBLIC_IPFS_GATEWAY = "https://ipfs.io/ipfs";
-
 // Tried in this order. ipfs.io is last, as it rejects requests by rate limit quite often
 export const PUBLIC_IPFS_DEFAULT_GATEWAYS = [
   "https://ipfs.orbitor.dev/ipfs",
