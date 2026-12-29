@@ -485,6 +485,8 @@
     "nftCountLimited": "Показано NFT: {{shown}} з {{total}}",
     "registryDelay": "Нові NFT можуть з'явитися тут протягом 20 хвилин.",
     "viewAll": "Переглянути всі на signumart.io",
+    "swapTokens": "Обміняти токени на signumswap.com",
+    "swapToken": "Обміняти {{ticker}} на signumswap.com",
     "inviteTitle": "Почніть свою колекцію NFT",
     "inviteDescription": "Відкрийте для себе цифрове мистецтво на signumart.io. Ваші NFT з'являться тут.",
     "inviteAction": "Перейти на signumart.io",

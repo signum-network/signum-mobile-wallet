@@ -58,6 +58,9 @@ export const PUBLIC_NFT_LIST_LIMIT = 20;
 export const PUBLIC_SIGNUM_ART_MAINNET_URL = "https://www.signumart.io";
 export const PUBLIC_SIGNUM_ART_TESTNET_URL = "https://test.signumart.io";
 
+export const PUBLIC_SIGNUM_SWAP_MAINNET_URL = "https://www.signumswap.com";
+export const PUBLIC_SIGNUM_SWAP_TESTNET_URL = "https://test.signumswap.com";
+
 // Constants of predefined keys for Expo Secure Store
 
 export const SECURE_STORE_PIN_KEY = "PIN_KEY";

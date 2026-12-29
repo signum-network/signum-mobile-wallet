@@ -485,6 +485,8 @@
     "nftCountLimited": "显示 {{shown}} 个 NFT，共 {{total}} 个",
     "registryDelay": "新的 NFT 最多可能需要 20 分钟才会显示在这里。",
     "viewAll": "在 signumart.io 查看全部",
+    "swapTokens": "在 signumswap.com 上兑换代币",
+    "swapToken": "在 signumswap.com 上兑换 {{ticker}}",
     "inviteTitle": "开启你的 NFT 收藏",
     "inviteDescription": "在 signumart.io 发现数字艺术。你拥有的 NFT 将显示在这里。",
     "inviteAction": "探索 signumart.io",

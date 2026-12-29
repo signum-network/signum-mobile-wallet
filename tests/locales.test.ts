@@ -16,6 +16,8 @@ const KEYS = [
     "assets.nftCountLimited",
     "assets.registryDelay",
     "assets.viewAll",
+    "assets.swapTokens",
+    "assets.swapToken",
     "assets.inviteTitle",
     "assets.inviteDescription",
     "assets.inviteAction",

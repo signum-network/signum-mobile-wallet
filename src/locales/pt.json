@@ -485,6 +485,8 @@
     "nftCountLimited": "Mostrando {{shown}} de {{total}} NFTs",
     "registryDelay": "Novos NFTs podem levar até 20 minutos para aparecer aqui.",
     "viewAll": "Ver todos em signumart.io",
+    "swapTokens": "Trocar tokens em signumswap.com",
+    "swapToken": "Trocar {{ticker}} em signumswap.com",
     "inviteTitle": "Comece sua coleção de NFTs",
     "inviteDescription": "Descubra arte digital em signumart.io. Os NFTs que você possui aparecerão aqui.",
     "inviteAction": "Explorar signumart.io",

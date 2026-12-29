@@ -13,6 +13,7 @@ import { DashboardScreenContainer } from "../components/DashboardScreenContainer
 import { AssetSummary } from "./sections/AssetSummary";
 import { AssetList } from "./sections/AssetList";
 import { NftList } from "./sections/NftList";
+import { SwapTokensButton } from "./components/SwapTokensButton";
 import { AssetTabs, type AssetTab } from "./components/AssetTabs";
 import type { TokenBalance } from "@/types/account";
 import { tokens, tokensTransactionalData } from "@/db/schema";
@@ -165,6 +166,8 @@ export const TokensScreen = () => {
           {activeTab === "tokens" ? (
             <>
               <AssetSummary estimatedValue={tokenRows.estimatedSignaValue} />
+
+              <SwapTokensButton />
 
               <AssetList list={tokenRows.rows} />
             </>
