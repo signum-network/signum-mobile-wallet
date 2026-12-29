@@ -184,7 +184,7 @@
     "transfer": "Переказ",
     "accounts": "Акаунти",
     "subscriptions": "Підписки",
-    "tokens": "Токени",
+    "tokens": "Активи",
     "settings": "Налаштування",
     "miner": "Майнер"
   },
@@ -458,6 +458,17 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "Якщо ваш майнер не знайде блок протягом 4 днів або ви додасте коміт, ви зможете прибрати його. Примітка: заблокований баланс завжди залишається на вашому акаунті",
     "addedCommitmentSuccessFeedback": "Заблокований баланс буде оновлено; новий коміт стане активним для майнінгу через 1 440 блоків (≈ 4 дні)",
     "removedCommitmentSuccessFeedback": "Вітаємо, заблокований баланс оновлюється"
+  },
+  "assets": {
+    "tokens": "Токени",
+    "nfts": "NFT",
+    "nftCount": "NFT: {{total}}",
+    "viewAll": "Переглянути всі на signumart.io",
+    "inviteTitle": "Почніть свою колекцію NFT",
+    "inviteDescription": "Відкрийте для себе цифрове мистецтво на signumart.io. Ваші NFT з'являться тут.",
+    "inviteAction": "Перейти на signumart.io",
+    "loadError": "Не вдалося завантажити ваші NFT. Перевірте з'єднання або вузол і спробуйте ще раз.",
+    "retry": "Спробувати ще раз"
   },
   "nft": {
     "creation": "Створення NFT",

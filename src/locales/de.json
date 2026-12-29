@@ -184,7 +184,7 @@
     "transfer": "Transfer",
     "accounts": "Konten",
     "subscriptions": "Abos",
-    "tokens": "Tokens",
+    "tokens": "Assets",
     "settings": "Optionen",
     "miner": "Miner"
   },
@@ -458,6 +458,17 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "Wenn dein Miner 4 Tage lang keinen Block findet oder du Commitment hinzufügst, kannst du Commitment entfernen. Hinweis: Das gebundene Guthaben bleibt stets auf deinem Konto",
     "addedCommitmentSuccessFeedback": "Das gebundene Guthaben wird aktualisiert; neu hinzugefügtes Commitment wird nach 1.440 Blöcken (ca. 4 Tage) fürs Mining aktiv",
     "removedCommitmentSuccessFeedback": "Glückwunsch, das gebundene Guthaben wird aktualisiert"
+  },
+  "assets": {
+    "tokens": "Tokens",
+    "nfts": "NFTs",
+    "nftCount": "{{total}} NFTs",
+    "viewAll": "Alle auf signumart.io ansehen",
+    "inviteTitle": "Starte deine NFT-Sammlung",
+    "inviteDescription": "Entdecke digitale Kunst auf signumart.io. Deine NFTs erscheinen dann hier.",
+    "inviteAction": "signumart.io entdecken",
+    "loadError": "Deine NFTs konnten nicht geladen werden. Bitte prüfe deine Verbindung oder den Node und versuche es erneut.",
+    "retry": "Erneut versuchen"
   },
   "nft": {
     "creation": "NFT-Erstellung",

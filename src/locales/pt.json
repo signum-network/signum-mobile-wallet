@@ -184,7 +184,7 @@
     "transfer": "Transferir",
     "accounts": "Contas",
     "subscriptions": "Assinaturas",
-    "tokens": "Tokens",
+    "tokens": "Ativos",
     "settings": "Config",
     "miner": "Minerador"
   },
@@ -458,6 +458,17 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "Se seu minerador não encontrar um bloco por 4 dias ou você adicionar compromisso, poderá remover. Observação: O saldo comprometido permanece sempre em sua conta",
     "addedCommitmentSuccessFeedback": "O saldo comprometido será atualizado; o compromisso adicionado ficará ativo para mineração após 1.440 blocos (≈ 4 dias)",
     "removedCommitmentSuccessFeedback": "Parabéns, o saldo comprometido está sendo atualizado"
+  },
+  "assets": {
+    "tokens": "Tokens",
+    "nfts": "NFTs",
+    "nftCount": "{{total}} NFTs",
+    "viewAll": "Ver todos em signumart.io",
+    "inviteTitle": "Comece sua coleção de NFTs",
+    "inviteDescription": "Descubra arte digital em signumart.io. Os NFTs que você possui aparecerão aqui.",
+    "inviteAction": "Explorar signumart.io",
+    "loadError": "Não foi possível carregar seus NFTs. Verifique sua conexão ou o nó e tente novamente.",
+    "retry": "Tentar novamente"
   },
   "nft": {
     "creation": "Criação de NFT",

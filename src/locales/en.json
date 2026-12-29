@@ -184,7 +184,7 @@
     "transfer": "Transfer",
     "accounts": "Accounts",
     "subscriptions": "Subscriptions",
-    "tokens": "Tokens",
+    "tokens": "Assets",
     "settings": "Settings",
     "miner": "Miner"
   },
@@ -458,6 +458,17 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "If your miner does not find a block or add commitment in 4 days, you can remove commitment. Reminder: the commitment funds will always be on your account",
     "addedCommitmentSuccessFeedback": "The committed balance is getting updated, newly added commitment becomes active for mining after 1,440 blocks (around 4 days)",
     "removedCommitmentSuccessFeedback": "Congrats, the committed balance is being updated"
+  },
+  "assets": {
+    "tokens": "Tokens",
+    "nfts": "NFTs",
+    "nftCount": "{{total}} NFTs",
+    "viewAll": "View all on signumart.io",
+    "inviteTitle": "Start your NFT collection",
+    "inviteDescription": "Discover digital art on signumart.io. The NFTs you own will show up here.",
+    "inviteAction": "Explore signumart.io",
+    "loadError": "Your NFTs could not be loaded. Please check your connection or node and try again.",
+    "retry": "Try again"
   },
   "nft": {
     "creation": "NFT Creation",

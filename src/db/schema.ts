@@ -45,6 +45,13 @@ export const defaultTokenTransactionalData: TokenTransactionalData = {
   lastUpdated: "",
 };
 
+// Name and thumbnail of NFTs, so that they need to be loaded only once
+export const nfts = sqliteTable("nfts", {
+  id: text("id").primaryKey(), // The id of the NFT contract
+  name: text("name").notNull(),
+  imageCid: text("imageCid").notNull(),
+});
+
 // Distribution Amounts of a "distribute to holders" transaction per account
 export const distributionAmounts = sqliteTable("distribution-amounts", {
   id: text("id").primaryKey(), // The id of a distribution transaction

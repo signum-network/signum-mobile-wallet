@@ -184,7 +184,7 @@
     "transfer": "Transfert",
     "accounts": "Comptes",
     "subscriptions": "Abonnements",
-    "tokens": "Jetons",
+    "tokens": "Actifs",
     "settings": "Réglages",
     "miner": "Mineur"
   },
@@ -458,6 +458,17 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "Si votre mineur ne trouve pas de bloc ou si vous n'ajoutez pas d'engagement pendant 4 jours, vous pourrez retirer l'engagement. Rappel : les fonds engagés restent toujours sur votre compte",
     "addedCommitmentSuccessFeedback": "Le solde engagé est en cours de mise à jour ; l'engagement nouvellement ajouté devient actif pour le minage après 1 440 blocs (environ 4 jours)",
     "removedCommitmentSuccessFeedback": "Bravo, le solde engagé est en cours de mise à jour"
+  },
+  "assets": {
+    "tokens": "Jetons",
+    "nfts": "NFTs",
+    "nftCount": "{{total}} NFTs",
+    "viewAll": "Tout voir sur signumart.io",
+    "inviteTitle": "Commencez votre collection de NFTs",
+    "inviteDescription": "Découvrez l'art numérique sur signumart.io. Les NFTs que vous possédez apparaîtront ici.",
+    "inviteAction": "Explorer signumart.io",
+    "loadError": "Impossible de charger vos NFTs. Vérifiez votre connexion ou le nœud, puis réessayez.",
+    "retry": "Réessayer"
   },
   "nft": {
     "creation": "NFT Creation",

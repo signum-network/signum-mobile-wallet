@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Amount, ChainValue } from "@signumjs/util";
@@ -9,6 +9,8 @@ import { useDatabase } from "@/hooks/useDatabase";
 import { DashboardScreenContainer } from "../components/DashboardScreenContainer";
 import { AssetSummary } from "./sections/AssetSummary";
 import { AssetList } from "./sections/AssetList";
+import { NftList } from "./sections/NftList";
+import { AssetTabs, type AssetTab } from "./components/AssetTabs";
 import type { TokenBalance } from "@/types/account";
 import { tokens, tokensTransactionalData } from "@/db/schema";
 
@@ -17,6 +19,7 @@ interface TokenToSignaValue extends TokenBalance {
 }
 
 export const TokensScreen = () => {
+  const [activeTab, setActiveTab] = useState<AssetTab>("tokens");
   const {
     accountId,
     accountData: { tokenBalance },
@@ -133,9 +136,17 @@ export const TokensScreen = () => {
     <ScrollView>
       <DashboardScreenContainer>
         <View className="flex flex-col items-start justify-center w-full px-4 pt-4 mb-4 gap-4">
-          <AssetSummary estimatedValue={tokenRows.estimatedSignaValue} />
+          <AssetTabs active={activeTab} onChange={setActiveTab} />
 
-          <AssetList list={tokenRows.rows} />
+          {activeTab === "tokens" ? (
+            <>
+              <AssetSummary estimatedValue={tokenRows.estimatedSignaValue} />
+
+              <AssetList list={tokenRows.rows} />
+            </>
+          ) : (
+            <NftList />
+          )}
         </View>
       </DashboardScreenContainer>
     </ScrollView>
