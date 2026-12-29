@@ -27,16 +27,20 @@ export const JoinPoolScreen = () => {
   const { t } = useTranslation();
   const { accountId } = useWalletAccount();
   const { currentNetwork } = useNodeHostStore();
+  const scrollRef = useRef<ScrollView>(null);
 
   return (
     <>
       <AppHeader title={t("pool.change")} />
 
-      <ScrollView keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scrollRef} keyboardShouldPersistTaps="handled">
         <DashboardScreenContainer>
           <View className="flex flex-col w-full px-4 pt-4 pb-20 gap-4">
             {/* another account or network starts over without a selection */}
-            <JoinPool key={`${accountId}-${currentNetwork}`} />
+            <JoinPool
+              key={`${accountId}-${currentNetwork}`}
+              onConfirmShown={() => scrollRef.current?.scrollToEnd()}
+            />
           </View>
         </DashboardScreenContainer>
       </ScrollView>
@@ -44,7 +48,11 @@ export const JoinPoolScreen = () => {
   );
 };
 
-const JoinPool = () => {
+interface JoinPoolProps {
+  onConfirmShown: () => void;
+}
+
+const JoinPool = ({ onConfirmShown }: JoinPoolProps) => {
   const { t } = useTranslation();
   const { ledgerService } = useLedgerService();
   const { accountId, publicKey, isWatchOnly } = useWalletAccount();
@@ -174,11 +182,14 @@ const JoinPool = () => {
       )}
 
       {selectedId && (
-        <ConfirmPool
-          accountId={selectedId}
-          currentRecipientId={currentRecipientId}
-          onConfirm={() => join(selectedId)}
-        />
+        // it is below the fold, and each selection has to bring it into view
+        <View key={selectedId} className="w-full" onLayout={onConfirmShown}>
+          <ConfirmPool
+            accountId={selectedId}
+            currentRecipientId={currentRecipientId}
+            onConfirm={() => join(selectedId)}
+          />
+        </View>
       )}
     </>
   );

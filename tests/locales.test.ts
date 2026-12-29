@@ -47,6 +47,7 @@ const KEYS = [
     "accountWizard.importAccount.importAccountChecking",
     "accountWizard.importAccount.importAccountFound",
     "accountWizard.importAccount.importAccountNotFound",
+    "sign.poolAssignmentExplanation",
     "pool.title",
     "pool.solo",
     "pool.soloDescription",
@@ -74,6 +75,11 @@ const KEYS = [
 
 const lookup = (texts: object, key: string) =>
     key.split(".").reduce<any>((node, part) => node?.[part], texts);
+
+it("translates the pool explanation, which is shown right before signing", () => {
+    const texts = [de, en, es, fr, pt, ru, uk, zh].map(({sign}) => sign.poolAssignmentExplanation);
+    expect(new Set(texts).size).toBe(texts.length);
+});
 
 describe.each(Object.entries({de, en, es, fr, pt, ru, uk, zh}))("locale %s", (_name, texts) => {
     it.each(KEYS)("translates %s", (key) => {

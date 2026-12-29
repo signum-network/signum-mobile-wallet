@@ -3,6 +3,8 @@ import type {networks} from "@/types/networks";
 import type {MiningTarget, Pool, TargetIssue} from "@/types/pool";
 
 const ACCOUNT_ID = /^[1-9]\d{0,19}$/;
+// the node reports only zeros for smart contracts, as nobody holds a key for them
+const NO_PUBLIC_KEY = /^0*$/;
 
 const isPublicUrl = (url: unknown): url is string => {
     if (typeof url !== "string") return false;
@@ -52,5 +54,5 @@ export function getTargetIssue(
 ): TargetIssue | null {
     if (target.accountId === PUBLIC_BURN_ACCOUNT_ID) return "burn";
     if (target.accountId === currentRecipientId) return "current";
-    return target.publicKey ? null : "noPublicKey";
+    return NO_PUBLIC_KEY.test(target.publicKey ?? "") ? "noPublicKey" : null;
 }

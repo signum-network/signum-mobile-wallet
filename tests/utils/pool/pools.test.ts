@@ -47,6 +47,8 @@ describe("getTargetIssue", () => {
         [{accountId: "2", publicKey: "aa"}, "current"],
         [{accountId: "0", publicKey: "aa"}, "burn"],
         [{accountId: "3"}, "noPublicKey"],
+        // the node reports this key for smart contracts
+        [{accountId: "3", publicKey: "0".repeat(64)}, "noPublicKey"],
         [{accountId: "3", publicKey: "aa"}, null],
     ])("finds the issue of %j", (target, issue) => expect(getTargetIssue(target, "2")).toBe(issue));
 });
