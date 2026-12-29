@@ -7,6 +7,7 @@ import { WatchOnlyAccountCard } from "@/components/Account/WatchOnlyAccountCard"
 import { AppHeader } from "@/components/AppHeader";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
+import { KeyboardAnimatedContainer } from "@/components/KeyboardAnimatedContainer";
 import { SigningDialog } from "@/components/SigningDialog";
 import { Skeleton } from "@/components/Skeleton";
 import { Text } from "@/components/Text";
@@ -33,17 +34,19 @@ export const JoinPoolScreen = () => {
     <>
       <AppHeader title={t("pool.change")} />
 
-      <ScrollView ref={scrollRef} keyboardShouldPersistTaps="handled">
-        <DashboardScreenContainer>
-          <View className="flex flex-col w-full px-4 pt-4 pb-20 gap-4">
-            {/* another account or network starts over without a selection */}
-            <JoinPool
-              key={`${accountId}-${currentNetwork}`}
-              onConfirmShown={() => scrollRef.current?.scrollToEnd()}
-            />
-          </View>
-        </DashboardScreenContainer>
-      </ScrollView>
+      <KeyboardAnimatedContainer noFormNavButton>
+        <ScrollView ref={scrollRef} keyboardShouldPersistTaps="handled">
+          <DashboardScreenContainer>
+            <View className="flex flex-col w-full px-4 pt-4 pb-20 gap-4">
+              {/* another account or network starts over without a selection */}
+              <JoinPool
+                key={`${accountId}-${currentNetwork}`}
+                onConfirmShown={() => scrollRef.current?.scrollToEnd()}
+              />
+            </View>
+          </DashboardScreenContainer>
+        </ScrollView>
+      </KeyboardAnimatedContainer>
     </>
   );
 };
