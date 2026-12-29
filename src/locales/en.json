@@ -483,7 +483,7 @@
     "nfts": "NFTs",
     "nftCount": "{{total}} NFTs",
     "nftCountLimited": "Showing {{shown}} of {{total}} NFTs",
-    "registryDelay": "New NFTs can take up to 15 minutes to show up here.",
+    "registryDelay": "New NFTs can take up to 20 minutes to show up here.",
     "viewAll": "View all on signumart.io",
     "inviteTitle": "Start your NFT collection",
     "inviteDescription": "Discover digital art on signumart.io. The NFTs you own will show up here.",

@@ -483,7 +483,7 @@
     "nfts": "NFT",
     "nftCount": "NFT: {{total}}",
     "nftCountLimited": "Показано NFT: {{shown}} из {{total}}",
-    "registryDelay": "Новые NFT могут появиться здесь в течение 15 минут.",
+    "registryDelay": "Новые NFT могут появиться здесь в течение 20 минут.",
     "viewAll": "Смотреть все на signumart.io",
     "inviteTitle": "Начните свою коллекцию NFT",
     "inviteDescription": "Откройте для себя цифровое искусство на signumart.io. Ваши NFT появятся здесь.",
