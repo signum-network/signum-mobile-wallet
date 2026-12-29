@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Image } from "expo-image";
+import {IpfsImage} from "@/components/IpfsImage";
 import HashIconNativeSVG from "@/components/Account/Avatar/HashIconNativeSVG";
 import type { AccountAvatarProps } from "./types";
 
@@ -25,7 +25,7 @@ export const AccountAvatar: React.FC<AccountAvatarProps> = ({
             </View>
           )}
 
-          <Image
+          <IpfsImage
             source={avatarUrl}
             contentFit="cover"
             cachePolicy="memory-disk"

@@ -50,3 +50,6 @@ play-store-key.json
 
 expo-env.d.ts
 # @end expo-cli
+
+# Local plans and specs
+/docs/superpowers/

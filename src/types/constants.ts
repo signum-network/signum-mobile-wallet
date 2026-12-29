@@ -39,7 +39,27 @@ export const PUBLIC_SIGNUM_EXPLORER_TESTNET_URL =
 
 export const PUBLIC_CURRENT_OS = process.env.EXPO_OS as "ios" | "android";
 
-export const PUBLIC_IPFS_GATEWAY = "https://ipfs.io/ipfs";
+// Tried in this order. ipfs.io is last, as it rejects requests by rate limit quite often
+export const PUBLIC_IPFS_DEFAULT_GATEWAYS = [
+  "https://ipfs.orbitor.dev/ipfs",
+  "https://gateway.pinata.cloud/ipfs",
+  "https://ipfs.filebase.io/ipfs",
+  "https://ipfs.io/ipfs",
+];
+
+export const PUBLIC_IPFS_GATEWAY_TIMEOUT = 10_000;
+
+// Contracts that map NFTs to their owners, maintained by signumart.io
+export const PUBLIC_NFT_REGISTRY_MAINNET_ID = "7396805537704757103";
+export const PUBLIC_NFT_REGISTRY_TESTNET_ID = "3052403451970700064";
+
+export const PUBLIC_NFT_LIST_LIMIT = 20;
+
+export const PUBLIC_SIGNUM_ART_MAINNET_URL = "https://www.signumart.io";
+export const PUBLIC_SIGNUM_ART_TESTNET_URL = "https://test.signumart.io";
+
+export const PUBLIC_SIGNUM_SWAP_MAINNET_URL = "https://www.signumswap.com";
+export const PUBLIC_SIGNUM_SWAP_TESTNET_URL = "https://test.signumswap.com";
 
 // Constants of predefined keys for Expo Secure Store
 

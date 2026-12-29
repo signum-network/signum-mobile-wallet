@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { deletePin } from "@/utils/sec/handlePin";
 import { deleteAuthAttempts } from "@/utils/sec/handleAuthAttempts";
 import { deleteSecretKey } from "@/utils/sec/handleSecretKeys";
@@ -39,4 +40,7 @@ export const resetWallet = async (
   await AsyncStorage.clear();
   resetAllStores();
   queryClient.clear();
+
+  // 5. Delete downloaded images, as they tell which accounts, tokens and NFTs were shown
+  await Promise.allSettled([Image.clearMemoryCache(), Image.clearDiskCache()]);
 };

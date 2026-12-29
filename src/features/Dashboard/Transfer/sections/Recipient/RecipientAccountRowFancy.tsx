@@ -1,6 +1,7 @@
-import React, {useMemo, useState} from "react";
+import React, {useEffect, useMemo, useState} from "react";
 import {Pressable, View} from "react-native";
-import {Image} from "expo-image";
+import {useIpfsRetryKey} from "@/hooks/useIpfsRetryKey";
+import {IpfsImage} from "@/components/IpfsImage";
 import {src44} from "@signumjs/standards";
 import {Text} from "@/components/Text";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -59,6 +60,11 @@ export const RecipientAccountRowFancy: React.FC<Props> = ({
     const [backgroundLoaded, setBackgroundLoaded] = useState(false);
     const [avatarLoadError, setAvatarLoadError] = useState(false);
     const [backgroundLoadError, setBackgroundLoadError] = useState(false);
+    const retryKey = useIpfsRetryKey();
+    useEffect(() => {
+        setAvatarLoadError(false);
+        setBackgroundLoadError(false);
+    }, [retryKey]);
 
     const {data: account, isLoading} = useQuery({
         queryKey: ["fetchAccountDescription", accountId, currentNetwork],
@@ -138,7 +144,7 @@ export const RecipientAccountRowFancy: React.FC<Props> = ({
             <View className="absolute inset-0">
                 {accountData?.backgroundUrl && !backgroundLoadError ? (
                     <>
-                        <Image
+                        <IpfsImage
                             source={accountData.backgroundUrl}
                             contentFit="cover"
                             cachePolicy="memory-disk"
@@ -201,7 +207,7 @@ export const RecipientAccountRowFancy: React.FC<Props> = ({
                                     </View>
                                 )}
 
-                                <Image
+                                <IpfsImage
                                     source={accountData.avatarUrl}
                                     contentFit="cover"
                                     cachePolicy="memory-disk"
