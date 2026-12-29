@@ -184,7 +184,7 @@
     "transfer": "Transferir",
     "accounts": "Contas",
     "subscriptions": "Assinaturas",
-    "tokens": "Tokens",
+    "tokens": "Ativos",
     "settings": "Config",
     "miner": "Minerador"
   },
@@ -243,6 +243,25 @@
       "syncing": "Sincronizando",
       "notReachable": "Inacessível",
       "notAvailable": "Indisponível"
+    },
+    "cache": {
+      "button": "Limpar cache",
+      "confirm": "As imagens e os dados de NFTs guardados serão apagados e carregados novamente quando necessário. As suas contas e configurações são mantidas.",
+      "done": "O cache foi limpo.",
+      "error": "Não foi possível limpar o cache. Tente novamente."
+    },
+    "ipfs": {
+      "title": "Gateways IPFS",
+      "description": "Escolha de onde as imagens são carregadas",
+      "hint": "Os gateways são tentados de cima para baixo até que um responda.",
+      "add": "Adicionar gateway",
+      "url": "URL do gateway",
+      "invalid": "Insira uma URL https válida, por exemplo https://ipfs.io/ipfs",
+      "duplicate": "Este gateway já está na lista.",
+      "reset": "Restaurar padrões",
+      "resetConfirm": "Sua lista será substituída pelos gateways padrão.",
+      "moveUp": "Mover para cima",
+      "moveDown": "Mover para baixo"
     },
     "currency": {
       "title": "Moeda",
@@ -458,6 +477,27 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "Se seu minerador não encontrar um bloco por 4 dias ou você adicionar compromisso, poderá remover. Observação: O saldo comprometido permanece sempre em sua conta",
     "addedCommitmentSuccessFeedback": "O saldo comprometido será atualizado; o compromisso adicionado ficará ativo para mineração após 1.440 blocos (≈ 4 dias)",
     "removedCommitmentSuccessFeedback": "Parabéns, o saldo comprometido está sendo atualizado"
+  },
+  "assets": {
+    "tokens": "Tokens",
+    "nfts": "NFTs",
+    "nftCount": "{{total}} NFTs",
+    "nftCountLimited": "Mostrando {{shown}} de {{total}} NFTs",
+    "registryDelay": "Novos NFTs podem levar até 20 minutos para aparecer aqui.",
+    "viewAll": "Ver todos em signumart.io",
+    "swapTokens": "Trocar tokens em signumswap.com",
+    "swapToken": "Trocar {{ticker}} em signumswap.com",
+    "inviteTitle": "Comece sua coleção de NFTs",
+    "inviteDescription": "Descubra arte digital em signumart.io. Os NFTs que você possui aparecerão aqui.",
+    "inviteAction": "Explorar signumart.io",
+    "forSale": "À venda",
+    "auction": "Leilão",
+    "auctionEnded": "Leilão encerrado",
+    "lastSale": "Última venda",
+    "lastSoldFor": "Última venda por {{price}}",
+    "notForSale": "Não está à venda",
+    "loadError": "Não foi possível carregar seus NFTs. Verifique sua conexão ou o nó e tente novamente.",
+    "retry": "Tentar novamente"
   },
   "nft": {
     "creation": "Criação de NFT",

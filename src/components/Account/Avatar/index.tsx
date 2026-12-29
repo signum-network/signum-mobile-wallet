@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { View } from "react-native";
-import { Image } from "expo-image";
+import {IpfsImage} from "@/components/IpfsImage";
 import { src44 } from "@signumjs/standards";
 import clsx from "clsx";
 import HashIconNativeSVG from "@/components/Account/Avatar/HashIconNativeSVG";
@@ -56,7 +56,7 @@ export const AccountAvatar = ({
     >
       {/* Background Image Layer */}
       {images?.backgroundUrl && (
-        <Image
+        <IpfsImage
           source={images.backgroundUrl}
           contentFit="cover"
           cachePolicy="memory-disk"
@@ -79,7 +79,7 @@ export const AccountAvatar = ({
           {/* Show default avatar while loading */}
           {!avatarLoaded && <HashIconNativeSVG seed={accountId} />}
 
-          <Image
+          <IpfsImage
             source={images.avatarUrl}
             contentFit="cover"
             cachePolicy="memory-disk"

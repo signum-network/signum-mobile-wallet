@@ -184,7 +184,7 @@
     "transfer": "Transfer",
     "accounts": "Accounts",
     "subscriptions": "Subscriptions",
-    "tokens": "Tokens",
+    "tokens": "Assets",
     "settings": "Settings",
     "miner": "Miner"
   },
@@ -243,6 +243,25 @@
       "syncing": "Syncing",
       "notReachable": "Not reachable",
       "notAvailable": "Not available"
+    },
+    "cache": {
+      "button": "Clear cache",
+      "confirm": "This deletes stored images and NFT data. They are loaded again when needed. Your accounts and settings are kept.",
+      "done": "The cache has been cleared.",
+      "error": "The cache could not be cleared. Please try again."
+    },
+    "ipfs": {
+      "title": "IPFS Gateways",
+      "description": "Choose where images are loaded from",
+      "hint": "Gateways are tried from top to bottom until one responds.",
+      "add": "Add gateway",
+      "url": "Gateway URL",
+      "invalid": "Please enter a valid https URL, e.g. https://ipfs.io/ipfs",
+      "duplicate": "This gateway is already in the list.",
+      "reset": "Restore defaults",
+      "resetConfirm": "This replaces your list with the default gateways.",
+      "moveUp": "Move up",
+      "moveDown": "Move down"
     },
     "currency": {
       "title": "Currency",
@@ -458,6 +477,27 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "If your miner does not find a block or add commitment in 4 days, you can remove commitment. Reminder: the commitment funds will always be on your account",
     "addedCommitmentSuccessFeedback": "The committed balance is getting updated, newly added commitment becomes active for mining after 1,440 blocks (around 4 days)",
     "removedCommitmentSuccessFeedback": "Congrats, the committed balance is being updated"
+  },
+  "assets": {
+    "tokens": "Tokens",
+    "nfts": "NFTs",
+    "nftCount": "{{total}} NFTs",
+    "nftCountLimited": "Showing {{shown}} of {{total}} NFTs",
+    "registryDelay": "New NFTs can take up to 20 minutes to show up here.",
+    "viewAll": "View all on signumart.io",
+    "swapTokens": "Swap tokens on signumswap.com",
+    "swapToken": "Swap {{ticker}} on signumswap.com",
+    "inviteTitle": "Start your NFT collection",
+    "inviteDescription": "Discover digital art on signumart.io. The NFTs you own will show up here.",
+    "inviteAction": "Explore signumart.io",
+    "forSale": "For sale",
+    "auction": "Auction",
+    "auctionEnded": "Auction ended",
+    "lastSale": "Last sale",
+    "lastSoldFor": "Last sold for {{price}}",
+    "notForSale": "Not for sale",
+    "loadError": "Your NFTs could not be loaded. Please check your connection or node and try again.",
+    "retry": "Try again"
   },
   "nft": {
     "creation": "NFT Creation",

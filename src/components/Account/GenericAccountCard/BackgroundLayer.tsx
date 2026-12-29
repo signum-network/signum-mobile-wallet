@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Image } from "expo-image";
+import {IpfsImage} from "@/components/IpfsImage";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import type { BackgroundLayerProps } from "./types";
 
@@ -18,7 +18,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
     <View className="absolute inset-0">
       {backgroundUrl ? (
         <>
-          <Image
+          <IpfsImage
             source={backgroundUrl}
             contentFit="cover"
             cachePolicy="memory-disk"

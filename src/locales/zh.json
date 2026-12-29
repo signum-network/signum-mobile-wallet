@@ -184,7 +184,7 @@
     "transfer": "转账",
     "accounts": "账户",
     "subscriptions": "订阅",
-    "tokens": "代币",
+    "tokens": "资产",
     "settings": "设置",
     "miner": "矿工"
   },
@@ -243,6 +243,25 @@
       "syncing": "同步中",
       "notReachable": "无法连接",
       "notAvailable": "不可用"
+    },
+    "cache": {
+      "button": "清除缓存",
+      "confirm": "这将删除已保存的图片和 NFT 数据，需要时会重新加载。您的账户和设置将保留。",
+      "done": "缓存已清除。",
+      "error": "无法清除缓存，请重试。"
+    },
+    "ipfs": {
+      "title": "IPFS 网关",
+      "description": "选择图片的加载来源",
+      "hint": "将从上到下依次尝试网关，直到有一个响应。",
+      "add": "添加网关",
+      "url": "网关 URL",
+      "invalid": "请输入有效的 https URL，例如 https://ipfs.io/ipfs",
+      "duplicate": "该网关已在列表中。",
+      "reset": "恢复默认设置",
+      "resetConfirm": "你的列表将被默认网关替换。",
+      "moveUp": "上移",
+      "moveDown": "下移"
     },
     "currency": {
       "title": "法币",
@@ -458,6 +477,27 @@
     "removeCommitmentLockedForgedBlockSecondDescription": "如果你的矿工 4 天内未找到区块，或你再添加承诺，你将可以移除承诺。注意：已承诺余额始终在你的账户中",
     "addedCommitmentSuccessFeedback": "承诺余额将被更新；新添加的承诺会在 1,440 个区块（≈ 4 天）后对挖矿生效",
     "removedCommitmentSuccessFeedback": "恭喜，承诺余额正在更新"
+  },
+  "assets": {
+    "tokens": "代币",
+    "nfts": "NFT",
+    "nftCount": "{{total}} 个 NFT",
+    "nftCountLimited": "显示 {{shown}} 个 NFT，共 {{total}} 个",
+    "registryDelay": "新的 NFT 最多可能需要 20 分钟才会显示在这里。",
+    "viewAll": "在 signumart.io 查看全部",
+    "swapTokens": "在 signumswap.com 上兑换代币",
+    "swapToken": "在 signumswap.com 上兑换 {{ticker}}",
+    "inviteTitle": "开启你的 NFT 收藏",
+    "inviteDescription": "在 signumart.io 发现数字艺术。你拥有的 NFT 将显示在这里。",
+    "inviteAction": "探索 signumart.io",
+    "forSale": "出售中",
+    "auction": "拍卖中",
+    "auctionEnded": "拍卖已结束",
+    "lastSale": "上次成交",
+    "lastSoldFor": "上次成交价 {{price}}",
+    "notForSale": "非卖品",
+    "loadError": "无法加载你的 NFT。请检查网络连接或节点，然后重试。",
+    "retry": "重试"
   },
   "nft": {
     "creation": "NFT 创建",

@@ -1,6 +1,7 @@
 import type {Account, Transaction} from "@signumjs/core";
-import {useMemo, useState} from "react";
-import {Image} from "expo-image";
+import {useEffect, useMemo, useState} from "react";
+import {useIpfsRetryKey} from "@/hooks/useIpfsRetryKey";
+import {IpfsImage} from "@/components/IpfsImage";
 import {Card} from "@/components/Card";
 import clsx from "clsx";
 import {View} from "react-native";
@@ -19,6 +20,8 @@ export function NftDescriptor({transaction, account, label}: Props) {
 
     const {t} = useTranslation();
     const [imageError, setImageError] = useState(false);
+    const retryKey = useIpfsRetryKey();
+    useEffect(() => setImageError(false), [retryKey]);
     const {nftMetaData, isLoading, error} = useNftMetaData({transaction, account});
 
     const ipfsImageUrl = useMemo(() => {
@@ -55,7 +58,7 @@ export function NftDescriptor({transaction, account, label}: Props) {
             <View className="flex flex-row items-start justify-start gap-2">
                 <View className={clsx(["size-[64px] overflow-hidden rounded-md"])}>
                     {ipfsImageUrl && !imageError ? (
-                        <Image
+                        <IpfsImage
                             source={ipfsImageUrl}
                             contentFit="cover"
                             cachePolicy="memory-disk"

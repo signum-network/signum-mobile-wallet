@@ -6,7 +6,7 @@ import type {ParsedTransaction} from "../../utils/parseTransaction";
 import {useMemo} from "react";
 import {src44} from "@signumjs/standards";
 import clsx from "clsx";
-import {Image} from "expo-image";
+import {IpfsImage} from "@/components/IpfsImage";
 import HashIconAvatarNativeSVG from "@/components/Account/Avatar/HashIconNativeSVG";
 import {toIpfsUrl} from "@/utils/toIpsUrl";
 import {TotalAmount} from "@/components/TotalAmount";
@@ -45,7 +45,7 @@ export const TokenIssuancePreview = ({parsed}: Props) => {
                         ])}
                     >
                         {ipfsImage ? (
-                            <Image
+                            <IpfsImage
                                 source={ipfsImage}
                                 contentFit="cover"
                                 style={{width: "100%", height: "100%", backgroundColor: "rgba(0,0,0,0.05)"}}

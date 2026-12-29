@@ -8,7 +8,11 @@ import {
   Platform,
 } from "react-native";
 import { router } from "expo-router";
+import * as Linking from "expo-linking";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Amount, ChainValue } from "@signumjs/util";
+import { useAppTheme } from "@/hooks/useAppTheme";
+import { useNodeHostStore } from "@/hooks/useNodeHostStore";
 import { useWalletAccount } from "@/hooks/useWalletAccount";
 import { useTokenMetadata } from "@/hooks/useTokenMetadata";
 import { useTokenTransactionalData } from "@/hooks/useTokenTransactionalData";
@@ -16,12 +20,14 @@ import { useActiveMarketRate } from "@/hooks/useActiveMarketRate";
 import { TokenAvatar } from "@/components/Token/Avatar";
 import { formatNumber } from "@/utils/formatNumber";
 import { openTokenLink } from "@/utils/explorer/openLink";
+import { getSwapTokenUrl } from "@/utils/token/signumSwapUrls";
 import { Text } from "@/components/Text";
 import type { TokenBalance } from "@/types/account";
 
 import * as Clipboard from "expo-clipboard";
 
 export const ITEM_HEIGHT = 70;
+export const SWAP_ICON_SIZE = 32;
 
 export const AssetCard = ({
   asset,
@@ -29,6 +35,8 @@ export const AssetCard = ({
   unconfirmedBalanceQNT,
 }: TokenBalance) => {
   const { t } = useTranslation();
+  const { tokens } = useAppTheme();
+  const { isTestnet } = useNodeHostStore();
   const { accountId, isWatchOnly } = useWalletAccount();
   const { ticker, decimals, account } = useTokenMetadata(asset);
   const { priceNQT, isLoading } = useTokenTransactionalData(asset);
@@ -163,6 +171,21 @@ export const AssetCard = ({
           </>
         )}
       </View>
+
+      <Pressable
+        onPress={() => Linking.openURL(getSwapTokenUrl(asset, isTestnet))}
+        accessibilityRole="link"
+        accessibilityLabel={t("assets.swapToken", { ticker })}
+        hitSlop={8}
+        className="items-center justify-center rounded-full active:opacity-60"
+        style={{
+          width: SWAP_ICON_SIZE,
+          height: SWAP_ICON_SIZE,
+          backgroundColor: tokens.surfaceElevated,
+        }}
+      >
+        <Ionicons name="swap-horizontal" size={18} color={tokens.primary} />
+      </Pressable>
     </Pressable>
   );
 };

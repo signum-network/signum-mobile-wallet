@@ -6,7 +6,7 @@ import type {ParsedTransaction} from "../../utils/parseTransaction";
 import {tryGetJSON} from "../../utils/tryGetJson";
 import {JsonView} from "@/components/JsonView";
 import {toIpfsUrl} from "@/utils/toIpsUrl";
-import {Image} from "expo-image";
+import {IpfsImage} from "@/components/IpfsImage";
 import {TotalAmount} from "@/components/TotalAmount";
 
 interface Props {
@@ -37,7 +37,7 @@ export const AccountInfoPreview = ({parsed}: Props) => {
                         <View className="relative w-full" style={{aspectRatio: backgroundUrl ? 16/9 : 1}}>
                             {/* Background Image */}
                             {backgroundUrl && (
-                                <Image
+                                <IpfsImage
                                     source={backgroundUrl}
                                     contentFit="cover"
                                     cachePolicy="memory-disk"
@@ -56,7 +56,7 @@ export const AccountInfoPreview = ({parsed}: Props) => {
                             {avatarUrl && (
                                 <View className="absolute inset-0 flex items-center justify-center">
                                     <View className={backgroundUrl ? "size-24 rounded-full overflow-hidden border-4 border-white bg-gray-500/50 shadow-xl" : "w-full h-full"}>
-                                        <Image
+                                        <IpfsImage
                                             source={avatarUrl}
                                             contentFit={backgroundUrl ? "cover" : "contain"}
                                             cachePolicy="memory-disk"

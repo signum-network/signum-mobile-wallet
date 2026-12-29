@@ -5,6 +5,7 @@ import {DashboardScreenContainer} from "../../components/DashboardScreenContaine
 import Ionicons from "@expo/vector-icons/Ionicons";
 import {SettingsCard} from "./components/SettingsCard";
 import {Button} from "@/components/Button";
+import {ClearCacheButton} from "@/components/ClearCacheButton";
 import {ResetWalletDialog} from "@/components/ResetWalletDialog";
 import {useAppStore} from "@/hooks/useAppStore";
 
@@ -42,6 +43,12 @@ export const SettingsScreen = () => {
                         href="/dashboard/settings/nodes"
                     />
                     <SettingsCard
+                        icon={<Ionicons name="images" size={24} color={iconColor.default}/>}
+                        title={t("settings.ipfs.title")}
+                        description={t("settings.ipfs.description")}
+                        href="/dashboard/settings/ipfs"
+                    />
+                    <SettingsCard
                         icon={<Ionicons name="information-circle-sharp" size={24} color={iconColor.default}/>}
                         title={t("settings.about.title")}
                         description={t("settings.about.description")}
@@ -65,6 +72,7 @@ export const SettingsScreen = () => {
                         pressableProps={{onPress: () => setIsUnlocked(false)}}
                         fullWidth
                     />
+                    <ClearCacheButton />
                     <ResetWalletDialog variant="accent" />
                 </View>
             </DashboardScreenContainer>
