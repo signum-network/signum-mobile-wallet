@@ -3,7 +3,6 @@ import {
     PUBLIC_NFT_REGISTRY_MAINNET_ID,
     PUBLIC_NFT_REGISTRY_TESTNET_ID,
 } from "@/types/constants";
-import {getNftSale, type NftSale} from "@/utils/nft/getNftSale";
 import {LedgerSubService} from "../ledgerSubService";
 import {handleError} from "../handleError";
 
@@ -14,6 +13,11 @@ const OWNED = "1";
 export interface OwnedNfts {
     nftIds: string[]; // The most recently registered ones, limited by PUBLIC_NFT_LIST_LIMIT
     total: number;
+}
+
+export interface NftContract {
+    description: string;
+    machineData: string;
 }
 
 export class NftService extends LedgerSubService {
@@ -49,24 +53,20 @@ export class NftService extends LedgerSubService {
         });
     }
 
-    fetchDescription(nftId: string) {
-        return handleError<string>(async () => {
-            const {description} = await this.context.ledger.contract.getContract(nftId);
-            return description;
+    /**
+     * The description holds the metadata, and the memory the sale state. See parseNftDescription and getNftSale.
+     */
+    fetchNftContract(nftId: string) {
+        return handleError<NftContract>(async () => {
+            const {description, machineData} = await this.context.ledger.contract.getContract(nftId);
+            return {description, machineData};
         });
     }
 
-    /**
-     * Whether an NFT is for sale, and its current price
-     */
-    fetchSale(nftId: string) {
-        return handleError<NftSale>(async () => {
-            const {contract, network} = this.context.ledger;
-            const [{machineData}, {numberOfBlocks}] = await Promise.all([
-                contract.getContract(nftId),
-                network.getBlockchainStatus(),
-            ]);
-            return getNftSale(machineData, numberOfBlocks);
+    fetchHeight() {
+        return handleError<number>(async () => {
+            const {numberOfBlocks} = await this.context.ledger.network.getBlockchainStatus();
+            return numberOfBlocks;
         });
     }
 }

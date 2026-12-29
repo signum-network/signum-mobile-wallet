@@ -72,22 +72,16 @@ describe("NftService", () => {
         await expect(service.fetchOwnedNfts("42", false)).rejects.toThrow("node down");
     });
 
-    it("reads the description of an nft contract", async () => {
-        getContract.mockImplementation(async (contractId: string) => ({at: contractId, description: `about ${contractId}`}));
-        await expect(service.fetchDescription("7")).resolves.toBe("about 7");
+    it("reads description and memory of an nft contract with one request", async () => {
+        getContract.mockImplementation(async (contractId: string) => (
+            {at: contractId, description: `about ${contractId}`, machineData: "00ff", balanceNQT: "1"}
+        ));
+        await expect(service.fetchNftContract("7")).resolves.toEqual({description: "about 7", machineData: "00ff"});
+        expect(getContract).toHaveBeenCalledTimes(1);
+        expect(getBlockchainStatus).not.toHaveBeenCalled();
     });
 
-    it("reads the sale state of an nft contract at the current height", async () => {
-        const word = (value: number) => {
-            const buffer = Buffer.alloc(8);
-            buffer.writeBigUInt64LE(BigInt(value));
-            return buffer.toString("hex");
-        };
-        // a dutch auction, started at 990, dropping by 10 per block
-        const memory: Record<number, number> = {1: 1, 2: 1000, 23: 990, 24: 1000, 25: 10, 26: 500};
-        const machineData = Array.from({length: 40}, (_, i) => word(memory[i] ?? 0)).join("");
-        getContract.mockImplementation(async (contractId: string) => ({at: contractId, machineData}));
-        await expect(service.fetchSale("7")).resolves.toEqual({type: "sale", pricePlanck: "900"});
-        expect(getContract).toHaveBeenCalledWith("7");
+    it("reads the current height", async () => {
+        await expect(service.fetchHeight()).resolves.toBe(1000);
     });
 });

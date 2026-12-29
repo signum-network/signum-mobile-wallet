@@ -1,6 +1,9 @@
+import {useMemo} from "react";
 import {useQuery} from "@tanstack/react-query";
 import {useLedgerService} from "@/hooks/useLedgerService";
 import {useNodeHostStore} from "@/hooks/useNodeHostStore";
+import {getNftSale} from "@/utils/nft/getNftSale";
+import {getHeightQuery, getNftContractQuery} from "@/utils/nft/nftQueries";
 
 /**
  * Whether an NFT is for sale, and its current price. Undefined as long as this is unknown.
@@ -8,15 +11,11 @@ import {useNodeHostStore} from "@/hooks/useNodeHostStore";
 export const useNftSale = (nftId: string) => {
     const {ledgerService} = useLedgerService();
     const {currentNetwork} = useNodeHostStore();
+    const {data: contract} = useQuery(getNftContractQuery(ledgerService?.nft, currentNetwork, nftId));
+    const {data: height} = useQuery(getHeightQuery(ledgerService?.nft, currentNetwork));
 
-    const {data} = useQuery({
-        queryKey: ["fetchNftSale", nftId, currentNetwork],
-        queryFn: () => ledgerService!.nft.fetchSale(nftId),
-        enabled: Boolean(ledgerService),
-        // Prices change with a new block only, which takes four minutes on average
-        refetchInterval: 240_000,
-        staleTime: 120_000,
-    });
-
-    return data;
+    return useMemo(
+        () => (contract && height ? getNftSale(contract.machineData, height) : undefined),
+        [contract, height]
+    );
 };
