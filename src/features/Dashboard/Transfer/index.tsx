@@ -37,15 +37,6 @@ import {FormNavigation} from "./components/FormNavigation";
 import {FormStepper} from "./components/FormStepper";
 import {pendingDeepLinkStore} from "@/states/pendingDeepLinkStore";
 
-type TransferDeeplinkParams = {
-    amountPlanck: string,
-    recipient: string,
-    message?: string,
-    messageIsText?: boolean,
-    encrypt?: boolean
-}
-
-
 export const TransferScreen = () => {
     const {t} = useTranslation();
     const {ledgerService} = useLedgerService();
@@ -105,14 +96,14 @@ export const TransferScreen = () => {
                 isMemoBinary: false,
             };
 
-            if (pendingDeepLink) {
+            if (pendingDeepLink?.action === "pay") {
                 const {
                     recipient,
                     amountPlanck,
                     encrypt,
                     messageIsText,
                     message
-                } = pendingDeepLink.params as TransferDeeplinkParams;
+                } = pendingDeepLink.params;
                 if (recipient) {
                     defaults.recipient = recipient;
                 }
@@ -133,7 +124,7 @@ export const TransferScreen = () => {
                     defaults.memo = message;
                     defaults.includeMemo = true;
                 }
-                clearPendingDeepLink();
+                clearPendingDeepLink(pendingDeepLink.id);
             }
 
             methods.reset(defaults);

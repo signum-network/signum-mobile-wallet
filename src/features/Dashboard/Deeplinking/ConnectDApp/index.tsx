@@ -1,7 +1,6 @@
 import {useMemo} from "react";
 import {useTranslation} from "react-i18next";
 import {Linking, ScrollView, View} from "react-native";
-import {useRouter} from "expo-router";
 import {useAccountStore} from "@/hooks/useAccountStore";
 import {KeyboardDismissView} from "@/components/KeyboardDismissView";
 import {Text} from "@/components/Text";
@@ -9,25 +8,23 @@ import {Card} from "@/components/Card";
 import {Button} from "@/components/Button";
 import {Image} from "expo-image";
 import {signumBlueSymbolPicture} from "@/assets";
-import {pendingDeepLinkStore} from "@/states/pendingDeepLinkStore";
+import {pendingDeepLinkStore, type ConnectDeepLinkParams} from "@/states/pendingDeepLinkStore";
 import {AccountCardFancy} from "@/components/Account";
 import {useNodeHostStore} from "@/hooks/useNodeHostStore";
 
-type ConnectSearchParams = {
-    appName?: string;
-    callbackUrl?: string;
-    network?: string;
+type Props = {
+    requestId: number;
+    params: ConnectDeepLinkParams;
 }
-
 
 function getFavIcon(url: string) {
     const app = new URL(url)
     return app.protocol + "//" + app.hostname + "/favicon.ico"
 }
 
-export const ConnectDAppScreen = () => {
+export const ConnectDAppScreen = ({requestId, params}: Props) => {
+    const {appName, callbackUrl, network} = params;
     const {t} = useTranslation();
-    const router = useRouter();
     const {accounts, activeAccount} = useAccountStore();
     const {activeNodeHost} = useNodeHostStore();
 
@@ -37,12 +34,7 @@ export const ConnectDAppScreen = () => {
 
     const canConnect = walletAccount?.type === "mnemonic";
 
-    const {pendingDeepLink, clearPendingDeepLink} = pendingDeepLinkStore()
-    if (!pendingDeepLink) {
-        return null;
-    }
-
-    const {appName, callbackUrl, network} = pendingDeepLink.params as ConnectSearchParams;
+    const {clearPendingDeepLink} = pendingDeepLinkStore()
 
     // Filter to only mnemonic (full) accounts - watch-only can't sign
     const handleApprove = async () => {
@@ -53,8 +45,7 @@ export const ConnectDAppScreen = () => {
             url.searchParams.set("publicKey", activeAccount);
             url.searchParams.set("nodeHost", activeNodeHost.url);
             url.searchParams.set("status", "success");
-            clearPendingDeepLink()
-            router.back()
+            clearPendingDeepLink(requestId)
             await Linking.openURL(url.toString());
         } catch (error: any) {
             const url = new URL(callbackUrl);
@@ -62,8 +53,7 @@ export const ConnectDAppScreen = () => {
             url.searchParams.set("error", error.message ?? "Unknown error");
             console.error("Failed to connect to dApp:", error);
             alert(t("connectDApp.connectionFailed") + ": " + error.message);
-            clearPendingDeepLink()
-            router.back()
+            clearPendingDeepLink(requestId)
             await Linking.openURL(url.toString());
         }
     };
@@ -71,8 +61,7 @@ export const ConnectDAppScreen = () => {
     const handleReject = async () => {
 
         alert(t('connectDApp.connectionRejected'))
-        clearPendingDeepLink()
-        router.back()
+        clearPendingDeepLink(requestId)
         if (!callbackUrl) return;
         const url = new URL(callbackUrl);
         url.searchParams.set("status", "rejected");
