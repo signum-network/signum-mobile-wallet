@@ -244,6 +244,19 @@
       "notReachable": "Inaccessible",
       "notAvailable": "Indisponible"
     },
+    "ipfs": {
+      "title": "Passerelles IPFS",
+      "description": "Choisissez d'où les images sont chargées",
+      "hint": "Les passerelles sont essayées de haut en bas jusqu'à ce que l'une réponde.",
+      "add": "Ajouter une passerelle",
+      "url": "URL de la passerelle",
+      "invalid": "Veuillez saisir une URL https valide, par ex. https://ipfs.io/ipfs",
+      "duplicate": "Cette passerelle figure déjà dans la liste.",
+      "reset": "Rétablir les valeurs par défaut",
+      "resetConfirm": "Votre liste sera remplacée par les passerelles par défaut.",
+      "moveUp": "Monter",
+      "moveDown": "Descendre"
+    },
     "currency": {
       "title": "Devise",
       "description": "Choisissez la devise de votre préférence"

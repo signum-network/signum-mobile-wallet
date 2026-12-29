@@ -244,6 +244,19 @@
       "notReachable": "Not reachable",
       "notAvailable": "Not available"
     },
+    "ipfs": {
+      "title": "IPFS Gateways",
+      "description": "Choose where images are loaded from",
+      "hint": "Gateways are tried from top to bottom until one responds.",
+      "add": "Add gateway",
+      "url": "Gateway URL",
+      "invalid": "Please enter a valid https URL, e.g. https://ipfs.io/ipfs",
+      "duplicate": "This gateway is already in the list.",
+      "reset": "Restore defaults",
+      "resetConfirm": "This replaces your list with the default gateways.",
+      "moveUp": "Move up",
+      "moveDown": "Move down"
+    },
     "currency": {
       "title": "Currency",
       "description": "Pick the currency of your preference"

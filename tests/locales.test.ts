@@ -19,6 +19,17 @@ const KEYS = [
     "assets.inviteAction",
     "assets.loadError",
     "assets.retry",
+    "settings.ipfs.title",
+    "settings.ipfs.description",
+    "settings.ipfs.hint",
+    "settings.ipfs.add",
+    "settings.ipfs.url",
+    "settings.ipfs.invalid",
+    "settings.ipfs.duplicate",
+    "settings.ipfs.reset",
+    "settings.ipfs.resetConfirm",
+    "settings.ipfs.moveUp",
+    "settings.ipfs.moveDown",
 ];
 
 const lookup = (texts: object, key: string) =>

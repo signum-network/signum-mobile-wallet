@@ -42,6 +42,12 @@ export const SettingsScreen = () => {
                         href="/dashboard/settings/nodes"
                     />
                     <SettingsCard
+                        icon={<Ionicons name="images" size={24} color={iconColor.default}/>}
+                        title={t("settings.ipfs.title")}
+                        description={t("settings.ipfs.description")}
+                        href="/dashboard/settings/ipfs"
+                    />
+                    <SettingsCard
                         icon={<Ionicons name="information-circle-sharp" size={24} color={iconColor.default}/>}
                         title={t("settings.about.title")}
                         description={t("settings.about.description")}

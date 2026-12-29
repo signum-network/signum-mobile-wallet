@@ -244,6 +244,19 @@
       "notReachable": "无法连接",
       "notAvailable": "不可用"
     },
+    "ipfs": {
+      "title": "IPFS 网关",
+      "description": "选择图片的加载来源",
+      "hint": "将从上到下依次尝试网关，直到有一个响应。",
+      "add": "添加网关",
+      "url": "网关 URL",
+      "invalid": "请输入有效的 https URL，例如 https://ipfs.io/ipfs",
+      "duplicate": "该网关已在列表中。",
+      "reset": "恢复默认设置",
+      "resetConfirm": "你的列表将被默认网关替换。",
+      "moveUp": "上移",
+      "moveDown": "下移"
+    },
     "currency": {
       "title": "法币",
       "description": "选择偏好的法币"

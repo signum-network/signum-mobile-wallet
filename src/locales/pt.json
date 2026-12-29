@@ -244,6 +244,19 @@
       "notReachable": "Inacessível",
       "notAvailable": "Indisponível"
     },
+    "ipfs": {
+      "title": "Gateways IPFS",
+      "description": "Escolha de onde as imagens são carregadas",
+      "hint": "Os gateways são tentados de cima para baixo até que um responda.",
+      "add": "Adicionar gateway",
+      "url": "URL do gateway",
+      "invalid": "Insira uma URL https válida, por exemplo https://ipfs.io/ipfs",
+      "duplicate": "Este gateway já está na lista.",
+      "reset": "Restaurar padrões",
+      "resetConfirm": "Sua lista será substituída pelos gateways padrão.",
+      "moveUp": "Mover para cima",
+      "moveDown": "Mover para baixo"
+    },
     "currency": {
       "title": "Moeda",
       "description": "Selecionar a moeda preferida"
