@@ -1,20 +1,24 @@
 import {useEffect, useState, useRef, useCallback} from "react";
 import {AppState, AppStateStatus, Linking} from "react-native";
-import {useRouter} from "expo-router";
+import {usePathname, useRouter} from "expo-router";
 import {useTranslation} from "react-i18next";
 import {src22} from "@signumjs/standards";
 import {useNodeHostStore} from "@/hooks/useNodeHostStore";
 import {useAccountStore} from "@/hooks/useAccountStore";
 import {useAppStore} from "@/hooks/useAppStore";
-import {pendingDeepLinkStore} from "@/states/pendingDeepLinkStore";
+import {getDeepLinkTarget, pendingDeepLinkStore} from "@/states/pendingDeepLinkStore";
 
 const EXPO_DEVELOPMENT_CLIENT_URL = /^signum:\/\/expo-development-client(?=[:/?#]|$)/i;
+
+// Time window in which a URL event repeating the initial URL is the same delivery, not another tap
+const INITIAL_URL_REPEAT_MILLIS = 2_000;
 
 const isWalletDeepLink = (url: string) =>
     url.startsWith("signum://") && !EXPO_DEVELOPMENT_CLIENT_URL.test(url);
 
 export const DeepLinkInitializer = () => {
     const router = useRouter();
+    const currentPathname = usePathname();
     const {currentNetwork} = useNodeHostStore();
     const {accounts} = useAccountStore();
     const {isUnlocked} = useAppStore();
@@ -33,15 +37,22 @@ export const DeepLinkInitializer = () => {
     useEffect(() => {
         let receivedUrlEvent = false;
         let disposed = false;
+        let initial: {url: string; handledAt: number} | null = null;
         const subscription = Linking.addEventListener("url", ({url}) => {
             if (!isWalletDeepLink(url)) return;
             receivedUrlEvent = true;
+            const isRepeatedInitialUrl = initial?.url === url
+                && Date.now() - initial.handledAt < INITIAL_URL_REPEAT_MILLIS;
+            initial = null;
+            if (isRepeatedInitialUrl) return;
             handleDeepLinkRef.current(url);
         });
 
         // An incoming URL event takes precedence over a late initial URL.
         Linking.getInitialURL().then((url) => {
-            if (!disposed && !receivedUrlEvent && url) handleDeepLinkRef.current(url);
+            if (disposed || receivedUrlEvent || !url) return;
+            initial = {url, handledAt: Date.now()};
+            handleDeepLinkRef.current(url);
         }).catch((error) => console.warn("[DeepLink] Could not read initial URL", error));
 
         return () => {
@@ -52,11 +63,14 @@ export const DeepLinkInitializer = () => {
 
     useEffect(() => {
         if (routingRequested && isUnlocked && pendingDeepLink && appState === "active") {
-            console.log('[DeepLink] Navigating to pending deep link:', pendingDeepLink.pathname, 'with params:', pendingDeepLink.params);
             setRoutingRequested(false);
-            router.push(pendingDeepLink.pathname as any);
+            const target = getDeepLinkTarget(currentPathname, pendingDeepLink.action);
+            if (target) {
+                console.log('[DeepLink] Navigating to pending deep link:', target, 'with params:', pendingDeepLink.params);
+                router.push(target);
+            }
         }
-    }, [pendingDeepLink, isUnlocked, routingRequested, appState, router]);
+    }, [pendingDeepLink, isUnlocked, routingRequested, appState, router, currentPathname]);
 
 
     const handleDeepLink = useCallback((url: string) => {
@@ -96,7 +110,7 @@ export const DeepLinkInitializer = () => {
 
                 console.log('[DeepLink] Storing sign request as pending');
                 setPendingDeepLink({
-                    pathname: "/dashboard/deeplink/sign" as const,
+                    action: "sign",
                     params: {
                         transactionBytes: unsignedTransactionBytes,
                         callbackUrl,
@@ -133,7 +147,7 @@ export const DeepLinkInitializer = () => {
 
                 console.log('[DeepLink] Storing connect request as pending');
                 setPendingDeepLink({
-                    pathname: "/dashboard/deeplink/connect" as const,
+                    action: "connect",
                     params: {
                         appName,
                         callbackUrl,
@@ -147,7 +161,7 @@ export const DeepLinkInitializer = () => {
                 const {amountPlanck, recipient, message, messageIsText, encrypt} = payload;
 
                 setPendingDeepLink({
-                    pathname: "/dashboard/overview/send" as const,
+                    action: "pay",
                     params: {
                         amountPlanck,
                         recipient,
