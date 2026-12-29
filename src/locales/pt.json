@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "O que você deseja fazer com {{name}}?",
       "useThisCustomNode": "Usar este nó personalizado",
       "refresh": "Atualizar",
-      "refreshedNodeHosts": "Lista de nós atualizada com sucesso!"
+      "refreshedNodeHosts": "Lista de nós atualizada com sucesso!",
+      "checking": "Verificando…",
+      "available": "Disponível",
+      "syncing": "Sincronizando",
+      "notReachable": "Inacessível",
+      "notAvailable": "Indisponível"
     },
     "currency": {
       "title": "Moeda",

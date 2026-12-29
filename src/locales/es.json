@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "¿Qué quieres hacer con {{name}}?",
       "useThisCustomNode": "Usar este nodo personalizado",
       "refresh": "Actualizar",
-      "refreshedNodeHosts": "¡Lista de nodos actualizada correctamente!"
+      "refreshedNodeHosts": "¡Lista de nodos actualizada correctamente!",
+      "checking": "Comprobando…",
+      "available": "Disponible",
+      "syncing": "Sincronizando",
+      "notReachable": "No accesible",
+      "notAvailable": "No disponible"
     },
     "currency": {
       "title": "Divisa",

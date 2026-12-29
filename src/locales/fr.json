@@ -237,7 +237,12 @@
       "customNodeOptionsDescription": "Que voulez‑vous faire avec {{name}} ?",
       "useThisCustomNode": "Utiliser ce nœud personnalisé",
       "refresh": "Actualiser",
-      "refreshedNodeHosts": "Liste des nœuds actualisée avec succès !"
+      "refreshedNodeHosts": "Liste des nœuds actualisée avec succès !",
+      "checking": "Vérification…",
+      "available": "Disponible",
+      "syncing": "Synchronisation",
+      "notReachable": "Inaccessible",
+      "notAvailable": "Indisponible"
     },
     "currency": {
       "title": "Devise",

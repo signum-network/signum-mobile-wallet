@@ -12,6 +12,9 @@ interface Props extends NodeHost {
   isCustomNodeCard?: boolean;
   showPickButton?: boolean;
   showSyncState?: boolean;
+  healthStatus?: "checking" | "available" | "syncing" | "offline";
+  latency?: number;
+  syncPercentage?: number;
 }
 
 export const HostCard = ({
@@ -21,6 +24,9 @@ export const HostCard = ({
   showNetwork = false,
   showPickButton = false,
     showSyncState = false,
+  healthStatus,
+  latency,
+  syncPercentage,
   isTestnet,
 }: Props) => {
   const { t } = useTranslation();
@@ -52,6 +58,34 @@ export const HostCard = ({
             <Text size="small" color="muted">{`${t("settings.node.network")}: ${
               isTestnet ? "Testnet" : "Mainnet"
             }`}</Text>
+          )}
+          {healthStatus && (
+            <View className="flex-row items-center gap-1">
+              <Ionicons
+                name={
+                  healthStatus === "available"
+                    ? "checkmark-circle"
+                    : healthStatus === "offline"
+                      ? "close-circle"
+                      : "refresh"
+                }
+                size={15}
+                color={
+                  healthStatus === "available"
+                    ? iconColor.green
+                    : healthStatus === "offline"
+                      ? iconColor.red
+                      : iconColor.muted
+                }
+                spin={healthStatus === "checking"}
+              />
+              <Text size="small" color="muted">
+                {healthStatus === "checking" && t("settings.node.checking")}
+                {healthStatus === "available" && `${t("settings.node.available")} · ${latency} ms`}
+                {healthStatus === "syncing" && `${t("settings.node.syncing")} · ${syncPercentage}%`}
+                {healthStatus === "offline" && t("settings.node.notReachable")}
+              </Text>
+            </View>
           )}
         </View>
 
