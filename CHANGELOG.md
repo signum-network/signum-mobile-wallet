@@ -1,5 +1,14 @@
 # signum-mobile-wallet
 
+## 2.1.0
+
+### Minor Changes
+
+- fixed deeplink issue
+- improved node selection 
+- shows owned NFTs
+- added pool joining
+
 ## 2.0.13
 
 ### Patch Changes
