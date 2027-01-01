@@ -1,23 +1,9 @@
 import {useQuery} from "@tanstack/react-query";
-import {toIpfsUrl} from "@/utils/toIpsUrl";
+import {useIpfsDocumentCache} from "@/hooks/useIpfsDocumentCache";
+import {loadNftDescriptor} from "@/utils/nft/loadNftDescriptor";
+import {ipfsGatewayStore} from "@/states/ipfsGatewayStore";
 import type {Account, Transaction} from "@signumjs/core";
 import {useMemo} from "react";
-import {array, number, object, string} from "yup";
-
-const mediaItemSchema = object().shape({
-    social: string(),
-    thumb: string(),
-});
-
-const nftDescriptorSchema = object().shape({
-    version: number().required(),
-    name: string().required(),
-    title: string(),
-    description: string(),
-    collectionId: string(),
-    media: array().of(mediaItemSchema),
-    attributes: array()
-});
 
 interface Props {
     account?: Account;
@@ -25,6 +11,8 @@ interface Props {
 }
 
 export const useNftMetaData = ({transaction, account}: Props) => {
+    const cache = useIpfsDocumentCache();
+    const gateways = ipfsGatewayStore((state) => state.gateways);
 
     const descriptorCid = useMemo(() => {
         try {
@@ -37,37 +25,10 @@ export const useNftMetaData = ({transaction, account}: Props) => {
 
 
     const {data: nftMetaData, isLoading, error} = useQuery({
-        queryKey: ["fetchNftDescriptor", descriptorCid],
-        queryFn: async () => {
-            const url = toIpfsUrl(descriptorCid) ?? "";
-            if (!url) return;
-
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-            try {
-                const result = await fetch(url, {
-                    headers: {
-                        'Accept': 'application/json',
-                        'User-Agent': 'Mozilla/5.0 (compatible; SignumWallet/1.0)',
-                    },
-                    signal: controller.signal
-                })
-                clearTimeout(timeoutId);
-
-                if (!result.ok) {
-                    throw new Error(`Failed to fetch NFT metadata: ${result.status}`);
-                }
-
-                const descriptor = await result.json()
-                return nftDescriptorSchema.validate(descriptor)
-            } catch (err) {
-                clearTimeout(timeoutId);
-                throw err;
-            }
-        },
+        queryKey: ["fetchNftDescriptor", descriptorCid, gateways],
+        queryFn: () => loadNftDescriptor(descriptorCid!, gateways, cache),
         enabled: Boolean(descriptorCid),
-        retry: 2,
+        retry: 1,
         retryDelay: 1000
     })
 

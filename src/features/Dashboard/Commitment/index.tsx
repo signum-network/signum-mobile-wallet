@@ -1,5 +1,6 @@
 import { useMemo, useState, useCallback } from "react";
 import { ScrollView, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useForm, FormProvider, type SubmitHandler } from "react-hook-form";
 import { useFocusEffect } from "expo-router";
 import { Amount } from "@signumjs/util";
@@ -14,11 +15,13 @@ import { readSecretKey } from "@/utils/sec/handleSecretKeys";
 import { DashboardScreenContainer } from "../components/DashboardScreenContainer";
 import { Balance } from "./sections/Balance";
 import { Operation } from "./sections/Operation";
+import { PoolSection } from "./sections/Pool";
 import { CompleteCard } from "./components/CompleteCard";
 import { manageCommitmentSchema } from "./utils/schemas";
 import { OperationType, type ManageCommitment } from "./utils/types";
 
 export const CommitmentScreen = () => {
+  const { t } = useTranslation();
   const { ledgerService } = useLedgerService();
   const {
     accountId,
@@ -136,6 +139,7 @@ export const CommitmentScreen = () => {
                   availableBalance={availableBalance}
                   committedBalance={committedBalance}
               />
+                <PoolSection />
                 <Operation
                   availableBalance={availableBalance}
                   committedBalance={committedBalance}
@@ -143,7 +147,14 @@ export const CommitmentScreen = () => {
                 />
                   </>
               ) : (
-                <CompleteCard transactionId={transactionId} />
+                <CompleteCard
+                  transactionId={transactionId}
+                  message={t(
+                    methods.watch("type") === OperationType.Add
+                      ? "commitment.addedCommitmentSuccessFeedback"
+                      : "commitment.removedCommitmentSuccessFeedback"
+                  )}
+                />
               )}
             </View>
           </DashboardScreenContainer>

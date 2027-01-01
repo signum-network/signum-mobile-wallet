@@ -6,7 +6,7 @@ import { useTicker } from "@/hooks/useTicker";
 import { Text } from "@/components/Text";
 import type { TokenBalance } from "@/types/account";
 import { NoTokensFoundCard } from "@/components/Account/NoTokensFoundCard";
-import { AssetCard, ITEM_HEIGHT } from "./components/AssetCard";
+import { AssetCard, ITEM_HEIGHT, SWAP_ICON_SIZE } from "./components/AssetCard";
 
 interface Props {
   list: TokenBalance[];
@@ -19,7 +19,11 @@ export const AssetList = ({ list }: Props) => {
   return (
     <Card>
       {!!list.length && (
-        <View className="w-full flex flex-row items-center justify-between">
+        <View
+          className="w-full flex flex-row items-center justify-between"
+          // Ends where the values do, which have the swap icon to their right
+          style={{ paddingRight: SWAP_ICON_SIZE + 8 }}
+        >
           <Text color="muted" className="font-medium">
             {t("coin")}
           </Text>

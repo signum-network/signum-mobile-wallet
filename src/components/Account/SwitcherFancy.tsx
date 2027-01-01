@@ -1,8 +1,9 @@
 import {View, Pressable} from "react-native";
 import {router} from "expo-router";
 import {useTranslation} from "react-i18next";
-import {Image} from "expo-image";
-import {useMemo, useState} from "react";
+import {useIpfsRetryKey} from "@/hooks/useIpfsRetryKey";
+import {IpfsImage} from "@/components/IpfsImage";
+import {useEffect, useMemo, useState} from "react";
 import {src44} from "@signumjs/standards";
 import {useAppTheme} from "@/hooks/useAppTheme";
 import {useWalletAccount} from "@/hooks/useWalletAccount";
@@ -34,6 +35,11 @@ export const AccountSwitcherFancy = ({href}: Props) => {
     const [avatarLoaded, setAvatarLoaded] = useState(false);
     const [avatarLoadError, setAvatarLoadError] = useState(false);
     const [backgroundLoadError, setBackgroundLoadError] = useState(false);
+    const retryKey = useIpfsRetryKey();
+    useEffect(() => {
+        setAvatarLoadError(false);
+        setBackgroundLoadError(false);
+    }, [retryKey]);
 
     const images = useMemo(() => {
         if (loading || !description) return null;
@@ -70,7 +76,7 @@ export const AccountSwitcherFancy = ({href}: Props) => {
             <View className="absolute inset-0">
                 {images?.backgroundUrl && !backgroundLoadError ? (
                     <>
-                        <Image
+                        <IpfsImage
                             source={images.backgroundUrl}
                             contentFit="cover"
                             cachePolicy="memory-disk"
@@ -120,7 +126,7 @@ export const AccountSwitcherFancy = ({href}: Props) => {
                                         <HashIconNativeSVG seed={accountId}/>
                                     </View>
                                 )}
-                                <Image
+                                <IpfsImage
                                     source={images.avatarUrl}
                                     contentFit="cover"
                                     cachePolicy="memory-disk"

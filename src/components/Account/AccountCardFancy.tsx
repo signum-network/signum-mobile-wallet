@@ -1,7 +1,8 @@
 import { Dimensions, View, Pressable, Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Image } from "expo-image";
+import {useIpfsRetryKey} from "@/hooks/useIpfsRetryKey";
+import {IpfsImage} from "@/components/IpfsImage";
 import { useEffect, useMemo, useState } from "react";
 import { src44 } from "@signumjs/standards";
 import { useNodeHostStore } from "@/hooks/useNodeHostStore";
@@ -113,12 +114,13 @@ export const AccountCardFancy = ({ publicKey, type, walletName }: Props) => {
     }
   }, [description]);
 
-  // Track image loading errors — reset only when the URL actually changes
+  // Track image loading errors — reset only when the URL changes, or a retry is worthwhile
   const [avatarLoadError, setAvatarLoadError] = useState(false);
   const [backgroundLoadError, setBackgroundLoadError] = useState(false);
 
-  useEffect(() => setAvatarLoadError(false), [images?.avatarUrl]);
-  useEffect(() => setBackgroundLoadError(false), [images?.backgroundUrl]);
+  const retryKey = useIpfsRetryKey();
+  useEffect(() => setAvatarLoadError(false), [images?.avatarUrl, retryKey]);
+  useEffect(() => setBackgroundLoadError(false), [images?.backgroundUrl, retryKey]);
 
   const removeAccount = async () => {
     itemHeight.set(0);
@@ -319,7 +321,7 @@ export const AccountCardFancy = ({ publicKey, type, walletName }: Props) => {
             <View className="absolute inset-0">
               {images?.backgroundUrl && !backgroundLoadError ? (
                 <>
-                  <Image
+                  <IpfsImage
                     source={images.backgroundUrl}
                     contentFit="cover"
                     cachePolicy="memory-disk"
@@ -373,7 +375,7 @@ export const AccountCardFancy = ({ publicKey, type, walletName }: Props) => {
                   {/* Large Avatar */}
                   <View className="size-20 rounded-full overflow-hidden border-2 border-white/20 shadow-2xl bg-white/10">
                     {images?.avatarUrl && !avatarLoadError ? (
-                      <Image
+                      <IpfsImage
                         source={images.avatarUrl}
                         contentFit="cover"
                         cachePolicy="memory-disk"

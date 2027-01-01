@@ -1,1 +1,4 @@
-- Connect callback on Deeplinking provides the wallets active node host url now
+- Deeplinking more reliable now
+- Node Selection improved
+- You can now see your NFTs (under Assets)
+- You can now Join/Change Pools (under Mining)

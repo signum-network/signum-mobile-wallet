@@ -1,4 +1,4 @@
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {useQuery} from "@tanstack/react-query";
 import {useNodeHostStore} from "@/hooks/useNodeHostStore";
 import {useLedgerService} from "@/hooks/useLedgerService";
@@ -9,9 +9,47 @@ import {ChainService} from "@signumjs/core";
 import {
     PUBLIC_SIGNUM_PUBLIC_RESOURCES_URL,
     PUBLIC_SIGNUM_AVERAGE_BLOCK_TIME_IN_MILLISECONDS,
+    PUBLIC_SIGNUM_DEFAULT_NODE_NAME,
+    PUBLIC_SIGNUM_DEFAULT_NODE_URL,
 } from "@/types/constants";
 
+const NODE_PROBE_TIMEOUT_IN_MILLISECONDS = 5_000;
+const NODE_SELECTION_RETRY_IN_MILLISECONDS = 15_000;
+const NODE_LIST_REFRESH_IN_MILLISECONDS = 15 * 60_000;
+
+type BlockchainStatus = {
+    numberOfBlocks: number;
+    lastBlockchainFeederHeight: number;
+};
+
+type NodeProbeResult = {
+    node: NodeHost;
+};
+
+const defaultMainnetNode: NodeHost = {
+    name: PUBLIC_SIGNUM_DEFAULT_NODE_NAME,
+    url: PUBLIC_SIGNUM_DEFAULT_NODE_URL,
+    isTestnet: false,
+};
+
+const withTimeout = async <T,>(promise: Promise<T>, timeout: number): Promise<T> => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    const timeoutPromise = new Promise<never>((_, reject) => {
+        timeoutId = setTimeout(
+            () => reject(new Error("Node probe timed out")),
+            timeout
+        );
+    });
+
+    try {
+        return await Promise.race([promise, timeoutPromise]);
+    } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+    }
+};
+
 export const NodeHostInitializer = () => {
+    const [nodeSelectionAttempt, setNodeSelectionAttempt] = useState(0);
     const {isOnline} = useAppStore();
     const {ledgerService} = useLedgerService();
     const {
@@ -33,7 +71,10 @@ export const NodeHostInitializer = () => {
         queryFn: async () => {
             const reliableNodesMap = new Map<string, NodeHost>();
             const testnetReliableNodesMap = new Map<string, NodeHost>();
-            const res = await fetch(`${PUBLIC_SIGNUM_PUBLIC_RESOURCES_URL}/nodes.json`)
+            const res = await fetch(`${PUBLIC_SIGNUM_PUBLIC_RESOURCES_URL}/nodes.json`);
+            if (!res.ok) {
+                throw new Error(`Failed to load node list (${res.status})`);
+            }
             const response: any = await res.json();
             const mainnetNodes = response.mainnet;
             const testnetNodes = response.testnet;
@@ -47,6 +88,11 @@ export const NodeHostInitializer = () => {
                     isTestnet: false,
                 });
             });
+
+            // Keep a built-in candidate in case the public list is stale or incomplete.
+            if (!reliableNodesMap.has(defaultMainnetNode.url)) {
+                reliableNodesMap.set(defaultMainnetNode.url, defaultMainnetNode);
+            }
 
             testnetNodes.forEach(({name, url}: PublicNodeHost) => {
                 if (url.includes("localhost")) return;
@@ -76,9 +122,9 @@ export const NodeHostInitializer = () => {
         },
         refetchOnMount: false,
         refetchOnWindowFocus: false,
-        refetchOnReconnect: false,
-        refetchInterval: false,
-        staleTime: Infinity,
+        refetchOnReconnect: true,
+        refetchInterval: NODE_LIST_REFRESH_IN_MILLISECONDS,
+        staleTime: NODE_LIST_REFRESH_IN_MILLISECONDS,
     });
 
     useEffect(() => {
@@ -98,23 +144,59 @@ export const NodeHostInitializer = () => {
             return;
         }
 
-        async function determineBestNodeHost(nodeHosts: NodeHost[]) {
-            async function probe(url: string) {
-                await new ChainService({nodeHost: url}).query("getBlock")
-                return url
+        let cancelled = false;
+        let retryTimeout: ReturnType<typeof setTimeout> | undefined;
+
+        async function probe(node: NodeHost): Promise<NodeProbeResult> {
+            const status = await withTimeout(
+                new ChainService({nodeHost: node.url}).query<BlockchainStatus>(
+                    "getBlockchainStatus"
+                ),
+                NODE_PROBE_TIMEOUT_IN_MILLISECONDS
+            );
+
+            const isSynced =
+                status.lastBlockchainFeederHeight - status.numberOfBlocks <= 1;
+            if (!isSynced) {
+                throw new Error("Node is not synchronized");
             }
 
-            const urls = nodeHosts.map(node => node.url)
-            const fastestResponderUrl = await Promise.race(urls.map(probe))
-            const selectedHost = nodeHosts.find(node => node.url === fastestResponderUrl)
-            if (selectedHost) {
-                setActiveNodeHost(selectedHost)
+            return {node};
+        }
+
+        async function determineBestNodeHost(nodeHosts: NodeHost[]) {
+            try {
+                // Promise.any ignores failed/offline nodes and resolves as soon as the
+                // first synchronized node responds. Do not wait for every timeout.
+                const {node} = await Promise.any(nodeHosts.map(probe));
+                if (!cancelled) setActiveNodeHost(node);
+            } catch {
+                if (cancelled) return;
+
+                // All candidates may be temporarily unavailable. Try again shortly.
+                retryTimeout = setTimeout(
+                    () => setNodeSelectionAttempt((attempt) => attempt + 1),
+                    NODE_SELECTION_RETRY_IN_MILLISECONDS
+                );
             }
         }
 
-        determineBestNodeHost(reliableNodeHost);
+        const nodeCandidates = Array.from(
+            new Map(
+                [...reliableNodeHost, defaultMainnetNode].map((node) => [
+                    node.url,
+                    node,
+                ])
+            ).values()
+        );
 
-    }, [reliableNodeHost, activeNodeHost, connectionType]);
+        void determineBestNodeHost(nodeCandidates);
+
+        return () => {
+            cancelled = true;
+            if (retryTimeout) clearTimeout(retryTimeout);
+        };
+    }, [reliableNodeHost, activeNodeHost, connectionType, nodeSelectionAttempt]);
 
     // TODO: Once SignumJS has improved the selectBestHost method, clean the active node host if active node is syncing
     const {data: blockchainStatus, error: blockchainStatusError} = useQuery({

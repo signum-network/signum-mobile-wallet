@@ -9,6 +9,7 @@ interface Props {
   fullWidth?: boolean;
   children: any;
   style?: TextStyle;
+  numberOfLines?: number;
 }
 
 export const Text = ({
@@ -17,6 +18,7 @@ export const Text = ({
   className,
   fullWidth,
     style = {},
+  numberOfLines,
   children,
 }: Props) => {
   const { tokens } = useAppTheme();
@@ -48,7 +50,7 @@ export const Text = ({
   };
 
   return (
-    <NativeText className={classNames} style={{...colorStyle, ...style}}>
+    <NativeText numberOfLines={numberOfLines} className={classNames} style={{...colorStyle, ...style}}>
       {children}
     </NativeText>
   );
